@@ -91,7 +91,7 @@ main{max-width:1000px;margin:0 auto;padding:14px 16px 48px}
 <div class="tbox">
 <div class="tchars" id="tChars"></div>
 <h1 class="sk">BINGSU<span>SHOP</span></h1>
-<p class="sub">150초 영업 시간 동안, 주문대로 빙수를 만들어 손님을 웃게 해 주세요!</p>
+<p class="sub">180초 영업 시간 동안, 주문대로 빙수를 만들어 손님을 웃게 해 주세요!</p>
 <div class="tbtns">
 <button class="btn go px sh sk" id="bStart" style="font-size:18px">OPEN SHOP ▶</button>
 <div class="two">
@@ -137,8 +137,11 @@ main{max-width:1000px;margin:0 auto;padding:14px 16px 48px}
 .side{display:grid;gap:14px}
 .ticket{background:#fff;padding:10px 12px;font-size:13px}
 .ticket h3{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}
-.chk{display:flex;flex-wrap:wrap;gap:4px 12px}
-.chk span{color:var(--mut)}.chk span.ok{color:var(--pk)}
+.req{display:grid;gap:3px}
+.req div{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 8px;background:var(--bg);color:var(--ink)}
+.req div b{color:var(--mut);font-weight:400;white-space:nowrap}
+.req div em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
+.req div.ok{background:#E6F7EC}.req div.ok b{color:#1F7A3E}.req div.ok em{color:#1F7A3E}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:12px;text-align:center}
 .steps span{padding:5px 0;background:#fff;color:var(--mut)}
 .steps span.now{background:var(--pk);color:#fff}.steps span.done{background:var(--ink);color:#fff}
@@ -204,10 +207,10 @@ main{max-width:1000px;margin:0 auto;padding:14px 16px 48px}
 <h2 class="sk">HOW TO</h2>
 <div class="howto">
 <div><b>1</b><span>버튼이나 <span class="kbd">SPACE</span>를 꾹! 얼음을 핑크 구간까지 갈아요.</span></div>
-<div><b>2</b><span>주문서를 보고 시럽 맛을 골라요.</span></div>
+<div><b>2</b><span>오른쪽 주문 리스트를 보고 시럽을 골라요. 다 맞으면 줄이 초록색 ✓로 바뀌어요.</span></div>
 <div><b>3</b><span>토핑을 고르고 빙수를 톡! 원하는 자리에 얹어요.</span></div>
 <div><b>4</b><span>빙수 위를 드래그해서 연유를 주문한 만큼 뿌리고 SERVE!</span></div>
-<div><b>⏱</b><span>하루 영업 시간은 150초! 시간 안에 최대한 많은 손님을 받아요. 빨리 낼수록 보너스, 연속 고득점이면 콤보!</span></div>
+<div><b>⏱</b><span>하루 영업 시간은 180초! 시간 안에 최대한 많은 손님을 받아요. 빨리 낼수록 보너스, 연속 고득점이면 콤보!</span></div>
 <div><b>●</b><span>점수의 절반이 코인이 돼요. 손님은 모두 찾아오고, 가챠로는 손님 도감을 해금하고 선물을 모아요.</span></div>
 </div>
 <button class="btn go px sh" id="howOk">알겠어요!</button>
@@ -242,7 +245,7 @@ main{max-width:1000px;margin:0 auto;padding:14px 16px 48px}
 .gc .new{background:var(--pk);color:#fff;font-family:'Silkscreen',monospace;font-size:10px;padding:0 4px}
 </style>
 <section id="gacha" class="view">
-<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2 class="sk" style="margin:0;font-size:32px;line-height:1;color:var(--pk);text-shadow:3px 3px 0 var(--ink)">GACHA</h2><p style="margin:4px 0 0;font-size:13px">코인으로 손님 도감을 해금하고 선물을 모아요</p></div><button class="btn px" id="gBack">◀ 메인</button></div>
+<div class="row" style="justify-content:space-between;margin-bottom:14px"><div><h2 class="sk" style="margin:0;font-size:32px;line-height:1;color:var(--pk);text-shadow:3px 3px 0 var(--ink)">GACHA</h2><p style="margin:4px 0 0;font-size:13px">아직 못 만난 손님 도감을 먼저 열고, 선물을 모아요</p></div><button class="btn px" id="gBack">◀ 메인</button></div>
 <div class="gwrap">
 <div class="gstage px" id="gstage"><svg id="machine" class="pix" width="272" height="352" viewBox="0 0 34 44" shape-rendering="crispEdges" role="img" aria-label="캡슐 가챠 머신"></svg><span class="cap" id="cap"></span></div>
 <div class="ginfo px">
@@ -559,7 +562,7 @@ function drawMachine(){
 }
 
 /* ---------- characters ---------- */
-const RULES={many4:['넉넉하게 4개+',s=>s.tops.length>=4],many5:['달달하게 5개+',s=>s.tops.length>=5],many6:['화려하게 6개+',s=>s.tops.length>=6],two:['정확히 두 가지',s=>new Set(s.tops.map(t=>t.k)).size===2],tidy:['단정하게 두 가지',s=>new Set(s.tops.map(t=>t.k)).size===2&&s.tops.length<=6],exact2:['딱 두 개',s=>s.tops.length===2],ice75:['얼음 70~80%',s=>s.ice>=70&&s.ice<=80],even:['대칭 · 짝수 개',s=>s.tops.length>0&&s.tops.length%2===0],cream3:['아이스크림 3개+',s=>s.tops.filter(t=>t.k==='cream').length>=3],three:['토핑 3개+',s=>s.tops.length>=3],free:['마음대로',s=>s.tops.length>=1]};
+const RULES={many4:['토핑 4개 이상',s=>s.tops.length>=4],many5:['토핑 5개 이상',s=>s.tops.length>=5],many6:['토핑 6개 이상',s=>s.tops.length>=6],two:['토핑 종류 딱 2가지',s=>new Set(s.tops.map(t=>t.k)).size===2],tidy:['토핑 2가지 · 6개 이하',s=>new Set(s.tops.map(t=>t.k)).size===2&&s.tops.length<=6],exact2:['토핑 딱 2개',s=>s.tops.length===2],ice75:['얼음 70~80%',s=>s.ice>=70&&s.ice<=80],even:['토핑 개수 짝수',s=>s.tops.length>0&&s.tops.length%2===0],cream3:['아이스크림 3개 이상',s=>s.tops.filter(t=>t.k==='cream').length>=3],three:['토핑 3개 이상',s=>s.tops.length>=3],free:['토핑 1개 이상',s=>s.tops.length>=1]};
 const MLN={lots:'듬뿍',little:'조금',none:'빼고'};
 const CH=window.KG_CH||{};
 for(const c of Object.values(CH)){const sp=c.order;c.order=()=>{const fl=pick(sp.fls),t=sp.must?[sp.must,pick(sp.tps)]:pickN(sp.tps,2),milk=sp.milk==='any'?pick(['lots','little','none']):sp.milk;
@@ -569,7 +572,7 @@ const ITEMS={candy:{n:'딸기우유 사탕',ic:'candy'},tea:{n:'진한 찻잎',i
 const LV=[0,20,50,100],LVN=['처음 본 사이','단골 손님','친한 사이','♥ MAX'];
 const lvOf=a=>a>=100?3:a>=50?2:a>=20?1:0;
 function pickN(a,n){const c=[...a],r=[];while(r.length<n)r.push(c.splice(Math.floor(R()*c.length),1)[0]);return r}
-const SECRETS=0,DAYT=150,COST1=150,COST10=1350;
+const SECRETS=0,DAYT=180,COST1=150,COST10=1350;
 const owned=()=>Object.keys(CH).filter(k=>SV.owned[k]);
 const tagc=c=>c.tone[0];
 
@@ -601,6 +604,7 @@ function nextGuest(){
   const pool=Object.keys(CH),p2=pool.filter(k=>k!==S.last);const id=pick(p2);S.last=id;
   const c=CH[id],o=c.order();
   Object.assign(S,{id,c,o,step:0,ice:0,flavor:null,tops:[],milk:new Set(),sel:'tteok',first:!SV.met[id],spent:0,hurried:false,done:false});
+  if(!SV.owned[id]){SV.owned[id]=true;save();setTimeout(()=>toast(`${c.name} 도감이 열렸어요!`),300)}
   $('#ovRes').classList.remove('on');show('play');stats();
   $('#counter').style.backgroundColor=c.tone[1];
   $('#guest').innerHTML=`<img class="chr bob" src="${c.img}" alt="${c.name}">`;
@@ -620,9 +624,16 @@ function combo(){const e=$('#combo');e.classList.toggle('on',S.combo>=2);e.textC
 function bubble(t){const c=S.c;$('#bub').innerHTML=`<div class="nm"><b>${c.name}</b>${S.first?'<span class="tag" style="background:var(--yl);color:var(--ink)">NEW</span>':''}</div>${t}`}
 const milkLv=()=>S.milk.size===0?'none':S.milk.size<15?'little':'lots';
 function ticket(){
-  const o=S.o,ks=new Set(S.tops.map(t=>t.k)),ml=milkLv();
-  const it=[[`${FL[o.fl].n} 맛`,S.flavor===o.fl],...o.tp.map(t=>[TP[t],ks.has(t)]),[`연유 ${MLN[o.milk]}`,ml===o.milk]];
-  $('#ticket').innerHTML=`<h3><span>ORDER · ${S.c.name}</span><span class="cnt">${S.n+1}번째 손님</span></h3><div class="chk">${it.map(([t,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'·'} ${t}</span>`).join('')}</div>`;
+  const o=S.o,cnt={},ml=milkLv(),i=S.ice;S.tops.forEach(t=>cnt[t.k]=(cnt[t.k]||0)+1);
+  const MD={none:'뿌리지 않기',little:'조금 · 1~14칸',lots:'듬뿍 · 15칸 이상'};
+  const rows=[
+   ['얼음','60~90% 사이로',`${Math.round(i)}%`,i>=60&&i<=90],
+   ['시럽',FL[o.fl].n,S.flavor?FL[S.flavor].n:'아직',S.flavor===o.fl],
+   ...o.tp.map(t=>['토핑',`${TP[t]} 1개 이상`,cnt[t]?`${cnt[t]}개`:'없음',!!cnt[t]]),
+   ['연유',MD[o.milk],`${S.milk.size}칸`,ml===o.milk],
+   ['보너스',o.ruleName,`토핑 ${S.tops.length}개`,o.rule(S)],
+   ['주의','레몬은 넣지 않기',cnt.lemon?'들어감!':'OK',!cnt.lemon]];
+  $('#ticket').innerHTML=`<h3><span>ORDER · ${S.c.name}</span><span class="cnt">${S.n+1}번째 손님</span></h3><div class="req">${rows.map(([k,w,now,ok])=>`<div class="${ok?'ok':''}"><b>${ok?'✓':'·'} ${k}</b><span>${w}</span><em>${now}</em></div>`).join('')}</div>`;
 }
 function paint(){$('#stage').innerHTML=drawBingsu({ice:S.ice,flavor:S.step>=1?S.flavor:null,tops:S.tops,milk:S.milk,bowl:S.c.bowl,mach:S.step===0,snow})}
 const STN=['얼음','맛','토핑','연유'];
@@ -632,7 +643,7 @@ function panel(){
   $('#hint').textContent=['얼음이 그릇에 소복소복','시럽을 골라요','빙수를 톡 눌러 토핑을 얹어요','빙수 위를 쓱쓱 그어 연유를 뿌려요'][S.step];
   if(S.step===0){
     p.innerHTML=`<h2>1. 얼음 갈기</h2><p>꾹 누르고 있다가 핑크 구간에서 손을 떼요. <span class="kbd">SPACE</span>도 돼요.</p>
-    <div class="gauge"><div class="z" style="left:65%;width:20%"></div><div class="f" id="gf"></div></div><div class="gl"><span>조금</span><span id="gp">0%</span><span>가득</span></div>
+    <div class="gauge"><div class="z" style="left:60%;width:30%"></div><div class="f" id="gf"></div></div><div class="gl"><span>조금</span><span id="gp">0%</span><span>가득</span></div>
     <button class="btn sky px hold" id="hold">꾹 눌러서 갈기</button>
     <div class="row" style="margin-top:12px"><button class="btn px" id="redo">다시 갈기</button><span class="grow"></span><button class="btn go px sh" id="nx" disabled>다음 ▶</button></div>`;
     const hb=$('#hold');hb.onpointerdown=e=>{e.preventDefault();try{hb.setPointerCapture(e.pointerId)}catch(_){}startHold()};hb.onpointerup=hb.onpointercancel=stopHold;
@@ -667,7 +678,7 @@ function addTop(x,y){
 
 /* ice */
 let holding=false,snow=[],raf=0,tk=0;
-function gauge(){const f=$('#gf');if(!f)return;f.style.width=Math.min(100,S.ice)+'%';$('#gp').textContent=Math.round(S.ice)+'%'+(S.ice>=100?' 넘쳤어요!':'');$('#nx').disabled=S.ice<20}
+function gauge(){const f=$('#gf');if(!f)return;ticket();f.style.width=Math.min(100,S.ice)+'%';$('#gp').textContent=Math.round(S.ice)+'%'+(S.ice>=100?' 넘쳤어요!':'');$('#nx').disabled=S.ice<20}
 function startHold(){if(!S||S.step!==0||holding||paused||S.done)return;holding=true;$('#hold')?.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)}
 function stopHold(){holding=false;$('#hold')?.classList.remove('on')}
 function loop(){
@@ -693,7 +704,7 @@ function settle(id,gain){const before=SV.aff[id]||0;SV.aff[id]=Math.min(100,befo
 function serve(){
   if(S.done)return;S.done=true;stopHold();
   const o=S.o,c=S.c,i=S.ice,ks=new Set(S.tops.map(t=>t.k)),ml=milkLv();
-  const a=i>=100?5:i>=65&&i<=85?30:Math.max(0,Math.round(30-(i<65?65-i:i-85)*1.2));
+  const a=i>=100?5:i>=60&&i<=90?30:Math.max(0,Math.round(30-(i<60?60-i:i-90)*1.2));
   const b=S.flavor===o.fl?30:0;
   const ct=o.tp.filter(t=>ks.has(t)).length*12+(o.rule(S)?6:0);
   const d=ml===o.milk?10:o.milk==='none'?3:ml==='none'?(o.milk==='little'?2:0):4;
@@ -821,9 +832,9 @@ function book(){endRun();show('book');stats();
   const ids=Object.keys(CH),n=ids.filter(i=>SV.owned[i]).length;
   $('#bookCnt').textContent=`손님 도감 · ${n} / ${ids.length+SECRETS}`;
   $('#bgrid').innerHTML=ids.map(id=>{const c=CH[id],u=SV.owned[id],a=SV.aff[id]||0;
-    return`<button class="bc px ${u?'':'lock'}" data-id="${id}" style="--e:${u?tagc(c):'var(--pkm)'}"><span class="ph" style="background:${c.tone[1]}"><img class="chr" src="${c.img}" alt=""></span><b>${u?c.name:'???'}</b><small>${u?`${LVN[lvOf(a)]} · ♥${a}`:'가챠로 도감을 해금해요'}</small></button>`}).join('')
+    return`<button class="bc px ${u?'':'lock'}" data-id="${id}" style="--e:${u?tagc(c):'var(--pkm)'}"><span class="ph" style="background:${c.tone[1]}"><img class="chr" src="${c.img}" alt=""></span><b>${u?c.name:'???'}</b><small>${u?`${LVN[lvOf(a)]} · ♥${a}`:'가게에서 만나거나 가챠로 열어요'}</small></button>`}).join('')
     +Array.from({length:SECRETS},()=>`<div class="bc px lock" style="--e:var(--pkm)"><span class="ph"><span class="q">?</span></span><b>???</b><small>곧 찾아올지도…</small></div>`).join('');
-  document.querySelectorAll('.bc[data-id]').forEach(b=>b.onclick=()=>{if(SV.owned[b.dataset.id])detail(b.dataset.id);else{beep(200,.1);toast('가챠에서 이 손님의 도감을 해금할 수 있어요!')}});
+  document.querySelectorAll('.bc[data-id]').forEach(b=>b.onclick=()=>{if(SV.owned[b.dataset.id])detail(b.dataset.id);else{beep(200,.1);toast('가게에서 만나거나 가챠를 돌리면 도감이 열려요!')}});
 }
 $('#bookBack').onclick=title;$('#detBack').onclick=book;
 let D=null;
