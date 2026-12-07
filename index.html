@@ -1667,7 +1667,7 @@ function serve(){
   const tip=star>=2&&R()<(S.buff&&S.buff.ribbon?.45:.14)+(star===3?.06:0)?pick([10,15,20,30]):0;
   const first=!SV.met[S.id];SV.met[S.id]=true;const lvUp=settle(S.id,gain);
   SV.coins+=coins+tip;SV.served[S.id]=(SV.served[S.id]||0)+1;{const t=AST();t.earn+=coins+tip;t.tips=(t.tips||0)+(tip?1:0);if(star===3)t.perfect++;t.combo=Math.max(t.combo,S.combo)}save();
-  S.score+=tot;S.earn+=coins+tip;S.scores.push(tot);if(pl){S.peakMax=Math.max(S.peakMax,pl);S.peakCoins+=coins-Math.round(coins/pm)}if(S.endless){if(star===0){S.T=Math.max(0,S.T-5);setTimeout(()=>toast('Oops… 시간 -5초!'),300)}else if(star===3){S.T+=3;setTimeout(()=>toast('Perfect! 시간 +3초'),300)}timerUI()}stats();combo();
+  S.score+=tot;S.earn+=coins+tip;S.scores.push(tot);if(pl){S.peakMax=Math.max(S.peakMax,pl);S.peakCoins+=coins-Math.round(coins/pm)}if(S.endless&&star===0){S.T=Math.max(0,S.T-5);timerUI();setTimeout(()=>toast('Oops… 시간 -5초!'),300)}stats();combo();
   const line=lemon?c.bad:c.react[star];bubble(line);
   const gi=$('#guest img');gi.classList.remove('bob','shake');void gi.offsetWidth;gi.classList.add(star>=2?'hop':'shake');
   star>=2?jingle():beep(220,.25,'triangle');
@@ -1684,7 +1684,7 @@ function serve(){
   <p class="bub"><b>${c.name}</b>${line}</p>
   <div class="rcp"><div class="nm">${hsv(12,ta)} ${name}</div>
   ${row('얼음 양',a+'/30',a===30)}${row('맛 · '+FL[o.fl].n,b+'/30',b===30)}${row('토핑 · '+o.tp.map(t=>TP[t]).join(', ')+' ('+o.ruleName+')',ct+'/30',ct===30)}${row('연유 · '+MLN[o.milk],d+'/10',d===10)}
-  ${lemon?row('레몬 감점','-40',false,true):''}${row('스피드 · '+S.spent.toFixed(1)+'초',`+${speed}`,speed>=15)}${cb?row('콤보 ×'+S.combo,'+'+cb,true):''}${pl?`<div class="rw ok tip"><i>✦</i><span>${PEAKN[pl]} · 코인 ×${pm}</span><em></em></div>`:''}${S.endless&&star===0?row('엔드리스 · 시간','-5초',false,true):''}${S.endless&&star===3?row('엔드리스 · Perfect 보너스','+3초',true):''}${tip?`<div class="rw ok tip"><i>♥</i><span>${c.name}의 팁</span><em>${coinSvg}+${tip}</em></div>`:''}
+  ${lemon?row('레몬 감점','-40',false,true):''}${row('스피드 · '+S.spent.toFixed(1)+'초',`+${speed}`,speed>=15)}${cb?row('콤보 ×'+S.combo,'+'+cb,true):''}${S.endless&&star===0?row('타임어택 · Oops','-5초',false,true):''}${pl?`<div class="rw ok tip"><i>✦</i><span>${PEAKN[pl]} · 코인 ×${pm}</span><em></em></div>`:''}${tip?`<div class="rw ok tip"><i>♥</i><span>${c.name}의 팁</span><em>${coinSvg}+${tip}</em></div>`:''}
   <div class="tot"><span class="sc">SCORE<b>${tot}</b></span><span class="cn">${coinSvg}+${coins}</span></div></div>
   ${SV.owned[S.id]?`<div class="af">${hsv(16,ta)}<span>호감도</span><span class="bar"><i style="width:${SV.aff[S.id]}%"></i></span><b>+${gain}</b></div>`:`<p class="lk">${c.name}의 도감은 아직 잠겨 있어요 · 호감도 +${gain}은 저장됐어요</p>`}
   ${lvUp&&SV.owned[S.id]?`<p class="up">호감도가 올라 새 대사가 열렸어요!</p>`:''}
@@ -1707,7 +1707,7 @@ function endlessEnd(){clearInterval(tmr);tmr=0;$('#ovRes').classList.remove('on'
   $('#dayCard').innerHTML=`<h2 class="sk">TIME ATTACK · ${ENDT}초</h2><div class="grade" style="font-size:44px">${served}명</div>
   <div class="score px"><div><span>쳐낸 주문 (Good 이상)</span><span>${served}명</span></div><div><span>최고 콤보</span><span>×${S.best}</span></div><div><span>최고 피크</span><span>${S.peakMax?PEAKN[S.peakMax]:'—'}</span></div>
   <div><span>번 코인 · 피크 보너스 포함</span><span>+${S.earn}</span></div><div><span>쳐낸 주문 보너스 (1명당 5)</span><span>+${bonus}</span></div><div class="tot"><span>SCORE ${S.score}</span><span>${rec?'NEW RECORD!':'BEST '+(SV.endBest||0)+'명'}</span></div></div>
-  <p style="margin:0;font-size:13px;color:var(--mut)">콤보 5부터 피크타임! Perfect는 +3초, Oops는 -5초예요.</p>
+  <p style="margin:0;font-size:13px;color:var(--mut)">콤보 5부터 피크타임! Oops는 시간 -5초예요.</p>
   <div class="row"><button class="btn px" id="dHome">메인</button><button class="btn go px sh sk grow" id="dNext">한 번 더 ▶</button></div>`;
   save();S=null;stats();$('#ovDay').classList.add('on');fanfare();
   $('#dNext').onclick=()=>{$('#ovDay').classList.remove('on');startDay({},true)};$('#dHome').onclick=()=>{$('#ovDay').classList.remove('on');title()}}
