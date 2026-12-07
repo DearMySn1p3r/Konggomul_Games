@@ -590,6 +590,7 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 .ofc .bd{position:absolute;left:10px;top:10px;height:22px;padding:0 9px;border-radius:999px;background:var(--ta);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;gap:3px}
 .ofc.lock{cursor:default}.ofc.lock .ofi img{filter:brightness(0);opacity:.1}
 .ofc .lk2{position:absolute;inset:0;display:grid;place-items:center;color:var(--ta);font-size:26px}
+.ofc.q .ofi{display:grid;place-items:center}.ofc .qq{width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ta);font-family:'DM Sans',sans-serif;font-weight:700;font-size:30px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--tln)}
 .ofnote{margin-top:14px;text-align:center;font-size:11px;color:var(--mut)}
 .ofnote .u{height:34px;padding:0 16px;border-radius:999px;background:var(--ta);color:#fff;font-size:12px;font-weight:700}
 </style>
@@ -743,6 +744,10 @@ button.tchip.on{background:var(--ta);color:#fff;font-weight:700}
 .oflock{height:118px;border-radius:22px;background:#fff;border:1.5px dashed var(--tln);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--mut);text-align:center}
 .oflock i{width:42px;height:42px;border-radius:50%;background:var(--ts);display:grid;place-items:center;color:var(--ta);font-size:18px;font-style:normal}
 .vl{display:grid;gap:8px}
+.vsw{display:flex;align-items:center;gap:6px;margin:2px 0 12px}
+.vsw button{height:30px;padding:0 13px;border-radius:999px;background:var(--tb);color:var(--td);font-size:12px;font-weight:700}
+.vsw button.on{background:var(--ta);color:#fff}
+.vsw .vfit{margin-left:auto;font-size:11px;color:var(--tm)}
 .vi{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:18px;background:var(--tb);font-size:12px;line-height:1.6;text-align:left;width:100%}
 .vi .pl{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ta);color:#fff;font-size:9px}
 .vi b{display:block;font-size:11px;color:var(--td)}
@@ -1879,6 +1884,7 @@ function dcard(){const c=CH[D],a=SV.aff[D]||0,no=Object.keys(CH).indexOf(D)+1;
   <div class="dbody" id="dbody"></div>`;
   document.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>{DT=+b.dataset.t;beep(990,.03,'triangle');document.querySelectorAll('.dtabs button').forEach(x=>x.classList.toggle('on',x===b));dbody()});
   dbody()}
+let VT=0;
 function dbody(){const c=CH[D],a=SV.aff[D]||0,el=$('#dbody');
   if(DT===0){el.innerHTML=`<p class="dintro">${c.intro}</p><div class="drow"><b>좋아해</b><span>${c.likes}</span></div><div class="drow"><b>싫어해</b><span>${c.dislikes}</span></div>
    <div class="mini2"><div class="mini"><span class="i">${vicon('syrup',26,mixc(c.tone[0],'#FFFFFF',.45))}</span><span>최애 빙수<b>${c.favB}</b></span></div><div class="mini"><span class="i">${gico(c.fav,30)}</span><span>최애 선물<b>${SNM[c.fav]}</b></span></div></div>`}
@@ -1887,8 +1893,8 @@ function dbody(){const c=CH[D],a=SV.aff[D]||0,el=$('#dbody');
   else if(DT===2){fixSkin();const w=OUTFITS[SV.wear[D]]&&hasOf(D,SV.wear[D])?SV.wear[D]:'',list=Object.keys(OUTFITS).filter(k=>OUTFITS[k].img[D]),n=1+list.filter(k=>hasOf(D,k)).length;
    const card=(key,img,label,on,lock)=>`<button class="ofc ${on?'on':''} ${lock?'lock':''}" data-of="${key}" ${lock?'disabled':''}><span class="ofi"><img class="chr" src="${img}" alt="">${on?`<span class="bd">${hsv(10,'#fff')} 착용 중</span>`:''}${lock?'<span class="lk2">✦</span>':''}</span><b>${label}</b></button>`;
    const lockJ=list.includes('jersey')&&!hasOf(D,'jersey'),lockR=list.some(k=>!OUTFITS[k].pick&&!hasOf(D,k));
-   el.innerHTML=`<div class="dsec"><b>의상</b><span>${n} / ${list.length+1}</span></div><div class="ofw2">${card('',c.img0,'기본 의상',!w,false)}${list.map(k=>card(k,OUTFITS[k].img[D],ofName(k,D),w===k,!hasOf(D,k))).join('')}</div>
-   ${lockJ?`<div class="ofnote">${SV.cp&&SV.cp.outfit>0?`<button class="u" id="ofU">져지 메이드 쿠폰 쓰기 · ${SV.cp.outfit}장</button>`:'져지 메이드는 쿠폰으로 원하는 손님에게 입힐 수 있어요 · 쿠폰은 가챠에서 나와요'}</div>`:lockR?`<div class="ofnote">잠긴 의상은 가챠에서 손님 랜덤으로 나와요</div>`:`<p class="dnote">의상을 누르면 바로 갈아입어요</p>`}`;
+   el.innerHTML=`<div class="dsec"><b>의상</b><span>${n} / ${list.length+1}</span></div><div class="ofw2">${card('',c.img0,'기본 의상',!w,false)}${list.map(k=>{const lk=!hasOf(D,k),hide=lk&&!OUTFITS[k].pick;return hide?`<button class="ofc lock q" disabled><span class="ofi"><span class="qq">?</span></span><b>???</b></button>`:card(k,OUTFITS[k].img[D],ofName(k,D),w===k,lk)}).join('')}</div>
+   ${lockJ?`<div class="ofnote">${SV.cp&&SV.cp.outfit>0?`<button class="u" id="ofU">져지 메이드 쿠폰 쓰기 · ${SV.cp.outfit}장</button>`:'져지 메이드는 쿠폰으로 원하는 손님에게 입힐 수 있어요 · 쿠폰은 가챠에서 나와요'}</div>`:lockR?`<div class="ofnote">??? 의상은 가챠에서 손님 랜덤으로 나와요 · 얻으면 공개돼요</div>`:`<p class="dnote">의상을 누르면 바로 갈아입어요</p>`}`;
    el.querySelectorAll('[data-of]').forEach(b=>b.onclick=()=>{SV.wear[D]=b.dataset.of;save();applySkins();$('#poke').innerHTML=`<img class="chr" src="${CH[D].img}" alt="${c.name}">`;say(CH[D].lv[lvOf(SV.aff[D]||0)]);beep(990,.05,'triangle');dbody()});
    const u=$('#ofU');if(u)u.onclick=()=>useOutfit(D)}
   else if(DT===3){fixDeco();grantMax();const has=POL[D],op=SV.photo[D],hm=MPOL[D],om=SV.mp&&SV.mp[D],a2=SV.aff[D]||0;
@@ -1896,9 +1902,16 @@ function dbody(){const c=CH[D],a=SV.aff[D]||0,el=$('#dbody');
     <div class="pho">${op?`<img src="${POL[D]}" alt="${c.name}의 폴라로이드 사진" id="phT">`:`<div class="lk"><i>✦</i>${has?'사진 쿠폰으로<br>열 수 있어요':'사진은<br>준비 중이에요'}</div>`}<span class="pt">일상 사진</span>${!op&&has&&SV.cp.photo>0?`<button class="u" id="phU">사진 쿠폰 쓰기 · ${SV.cp.photo}장</button>`:''}</div>
     ${hm?`<div class="pho mx">${om?`<img src="${MPOL[D]}" alt="${c.name}의 MAX 기념 사진" id="phM">`:`<div class="lk"><i>♥</i>호감도 MAX가 되면<br>도착해요<em>${a2} / 100</em></div>`}<span class="pt">♥ MAX 기념 사진</span></div>`:''}</div>`;
    const t=$('#phT');if(t)t.onclick=()=>showPhoto(D);const m=$('#phM');if(m)m.onclick=()=>showMax(D);const u=$('#phU');if(u)u.onclick=()=>usePhoto(D)}
-  else{const L=[0,20,50,100],op=L.filter(n=>a>=n).length;
-   el.innerHTML=`<div class="dsec"><b>호감도 대사</b><span>${op} / 4</span></div><div class="vl">${c.lv.map((t,i)=>a>=L[i]?`<button class="vi" data-v="${i}"><span class="pl">▶</span><span><b>${LVN[i]}</b>${t}</span></button>`:`<div class="vi lk"><span class="pl">${hsv(12,'#fff')}</span><span><b>${LVN[i]}</b>호감도 ${L[i]}이 되면 열려요</span></div>`).join('')}</div>`;
-   el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{say(c.lv[+b.dataset.v]);beep(880,.05,'triangle')})}
+  else{const L=[0,20,50,100],op=L.filter(n=>a>=n).length,fit=SV.wear&&SV.wear[D]&&hasOf(D,SV.wear[D])?ofName(SV.wear[D],D):'기본 의상';
+   const sw=`<div class="vsw"><button class="${VT===0?'on':''}" data-vt="0">호감도 대사</button><button class="${VT===1?'on':''}" data-vt="1">인게임 대사</button><span class="vfit">${fit}</span></div>`;
+   if(VT===1){const met=SV.met&&SV.met[D]||SV.served&&SV.served[D];
+    const G=[['처음 왔을 때',c.hello],['주문',c.order().text],['기다리다 지칠 때',c.hurry],['그냥 가 버릴 때',c.gone],['Oops…',c.react[0]],['Good!',c.react[1]],['Great!',c.react[2]],['Perfect!',c.react[3]],['레몬이 들어갔을 때',c.bad],['좋아하는 선물',c.giftFav],['그 외 선물',c.giftOk],...c.taps.map((t,i)=>['콕 눌렀을 때 '+(i+1),t])];
+    el.innerHTML=sw+(met?`<div class="vl">${G.map(([k,t],i)=>`<button class="vi" data-g="${i}"><span class="pl">▶</span><span><b>${k}</b>${t}</span></button>`).join('')}</div>`:`<div class="vi lk" style="margin-top:4px"><span class="pl">${hsv(12,'#fff')}</span><span><b>인게임 대사</b>가게에서 한 번 만나면 열려요</span></div>`);
+    el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{say(G[+b.dataset.g][1]);beep(880,.05,'triangle')});
+    el.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{VT=+b.dataset.vt;dbody()});return}
+   el.innerHTML=sw+`<div class="dsec"><b>호감도 대사</b><span>${op} / 4</span></div><div class="vl">${c.lv.map((t,i)=>a>=L[i]?`<button class="vi" data-v="${i}"><span class="pl">▶</span><span><b>${LVN[i]}</b>${t}</span></button>`:`<div class="vi lk"><span class="pl">${hsv(12,'#fff')}</span><span><b>${LVN[i]}</b>호감도 ${L[i]}이 되면 열려요</span></div>`).join('')}</div>`;
+   el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{say(c.lv[+b.dataset.v]);beep(880,.05,'triangle')});
+   el.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{VT=+b.dataset.vt;dbody()})}
 }
 function refreshAff(){$('#affb').innerHTML=affHTML(SV.aff[D]||0)}
 function float(e){const st=$('#dst'),r=st.getBoundingClientRect(),k=r.width/1184,h=document.createElement('span');h.className='fh';h.innerHTML=hsv(22+Math.round(R()*10),'var(--ta)');
