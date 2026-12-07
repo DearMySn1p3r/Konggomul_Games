@@ -1388,10 +1388,16 @@ const BGMS={
  night:{n:'별밤 자장가',d:'느릿느릿 잠드는 밤',st:.36,be:4,w:'sine',v:.09,mel:[79,0,76,0,77,0,74,0,76,0,72,0,74,0,0,0,72,0,76,0,79,0,84,0,81,0,79,0,77,0,0,0,76,0,74,0,72,0,71,0,72,0,0,0,0,0,0,0],bass:[48,43,45,43,48,52,53,48,45,43,48,48]},
  snow:{n:'첫눈 캐럴',d:'방울 소리 딸랑딸랑',st:.22,be:4,w:'triangle',bell:1,mel:[84,0,79,0,81,79,76,0,77,0,79,0,76,0,0,0,72,74,76,79,81,0,79,0,77,76,74,72,74,0,0,0,84,0,79,0,81,79,76,0,77,79,81,84,83,0,0,0,81,79,77,76,74,76,77,74,72,0,79,0,72,0,0,0],bass:[48,53,48,43,48,53,50,55,48,53,53,55,53,50,48,48]},
  blossom:{n:'벚꽃 산책',d:'살랑살랑 봄바람',st:.22,be:4,w:'triangle',mel:[72,74,76,0,79,0,76,74,72,0,69,0,72,0,0,0,74,76,79,0,81,0,79,76,74,0,72,0,74,0,0,0,76,79,81,0,84,0,81,79,76,0,79,81,79,0,76,0,74,76,74,72,69,0,72,0,74,72,69,67,72,0,0,0],bass:[48,45,41,48,50,45,43,43,45,41,48,48,41,45,43,48]}};
-const curB=()=>BGMS[SV.bgmSel]&&SV.bgms&&SV.bgms[SV.bgmSel]?BGMS[SV.bgmSel]:BGMS.orgel;
+const SCENE_BGM={
+ gacha:{n:'두근두근 가챠',st:.16,be:4,w:'triangle',bell:1,v:.06,mel:[84,0,88,0,91,0,88,0,86,0,89,0,93,0,89,0,84,86,88,91,93,91,88,86,84,0,79,0,84,0,0,0,81,0,84,0,88,0,84,0,83,0,86,0,89,0,86,0,88,86,84,83,81,79,81,83,84,0,0,0,96,0,0,0],bass:[48,48,50,50,48,48,48,43,45,45,47,47,48,43,48,48]},
+ clean:{n:'반짝반짝 청소송',st:.2,be:4,w:'square',v:.032,mel:[72,0,76,79,76,0,72,0,74,0,77,81,77,0,74,0,76,0,79,84,79,0,76,74,72,0,0,0,67,0,0,0,72,74,76,0,77,76,74,0,74,76,77,0,79,77,76,0,76,77,79,81,79,77,76,74,72,0,67,0,72,0,0,0],bass:[48,48,50,50,52,52,48,43,48,48,50,55,52,50,48,48]}};
+let sceneB=null;
+const userB=()=>BGMS[SV.bgmSel]&&SV.bgms&&SV.bgms[SV.bgmSel]?BGMS[SV.bgmSel]:BGMS.orgel;
+const curB=()=>sceneB?SCENE_BGM[sceneB]:userB();
+function sceneMusic(v){const nb=SCENE_BGM[v]?v:null;if(nb===sceneB)return;sceneB=nb;bgmStep=0;if(typeof ac!=='undefined'&&ac)bgmNext=ac.currentTime+.08}
 function bgmTick(){if(!ac)return;const B=curB();while(bgmNext<ac.currentTime+.5){const i=bgmStep%B.mel.length,m=B.mel[i];if(m){tone(hz(m),bgmNext,B.st*1.75,B.w,B.v||.07);tone(hz(m+12),bgmNext,B.bell?.5:.18,'sine',B.bell?.03:.018)}if(i%B.be===0)tone(hz(B.bass[(i/B.be|0)%B.bass.length]),bgmNext,B.st*2.5,'sine',.08);bgmNext+=B.st;bgmStep++}}
 function setTrack(k){if(!BGMS[k]||!SV.bgms[k])return;SV.bgmSel=k;save();bgmStep=0;if(ac)bgmNext=ac.currentTime+.08;if(!bgmOn)setBgm(true);trackUI()}
-function trackUI(){const e=$('#sTracks');if(!e)return;e.innerHTML=Object.keys(BGMS).map(k=>{const B=BGMS[k],own=SV.bgms&&SV.bgms[k],on=curB()===B;return`<button class="trk ${on?'on':''} ${own?'':'lk'}" data-tr="${k}" ${own?'':'disabled'}><span class="ic">${pxs(PXJ.S.note,PXJ.P,22)}</span><span><b>${own?B.n:'???'}</b><small>${own?B.d:'가챠 게임 아이템에서 나와요'}</small></span>${on?'<em>재생 중</em>':''}</button>`}).join('');
+function trackUI(){const e=$('#sTracks');if(!e)return;e.innerHTML=Object.keys(BGMS).map(k=>{const B=BGMS[k],own=SV.bgms&&SV.bgms[k],on=userB()===B;return`<button class="trk ${on?'on':''} ${own?'':'lk'}" data-tr="${k}" ${own?'':'disabled'}><span class="ic">${pxs(PXJ.S.note,PXJ.P,22)}</span><span><b>${own?B.n:'???'}</b><small>${own?B.d:'가챠 게임 아이템에서 나와요'}</small></span>${on?'<em>재생 중</em>':''}</button>`}).join('');
   e.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{setTrack(b.dataset.tr);beep(990,.04,'triangle')})}
 function bgmStart(){if(!bgmOn||bgmTimer)return;try{actx();if(!bgmGain){bgmGain=ac.createGain();bgmGain.gain.value=.55;bgmGain.connect(ac.destination)}bgmNext=ac.currentTime+.1;bgmTimer=setInterval(bgmTick,120);bgmTick()}catch(e){}}
 function bgmStop(){clearInterval(bgmTimer);bgmTimer=0}
@@ -1520,7 +1526,7 @@ $('#bgmB').onclick=()=>setBgm(!bgmOn);$('#sfxB').onclick=()=>setSfx(!sfxOn);
 ['#pBgm','#sBgm'].forEach(k=>$(k).onclick=()=>setBgm(!bgmOn));['#pSfx','#sSfx'].forEach(k=>$(k).onclick=()=>setSfx(!sfxOn));
 $('#bSet').onclick=()=>{trackUI();$('#ovSet').classList.add('on');$('#sOk').focus()};$('#sOk').onclick=()=>$('#ovSet').classList.remove('on');
 $('#sHow').onclick=()=>{$('#ovSet').classList.remove('on');$('#ovHow').classList.add('on');$('#howOk').onclick=()=>$('#ovHow').classList.remove('on')};
-function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0)}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0);try{sceneMusic(id)}catch(e){}}
 const cur=()=>document.querySelector('.view.on')?.id;
 const ovOpen=id=>$('#'+id).classList.contains('on');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -1898,7 +1904,7 @@ function bagUI(){SV.gi=SV.gi||{};SV.cp=SV.cp||{};SV.decor=SV.decor||{};SV.placed
   let h='';
   h+=Object.keys(ITEMS).map(k=>card('gift','GIFT','#B9A6EE',gico(k,54),'#F6F2FE',SNM[k],'도감에서 손님에게 선물해요',SV.items[k]||0)).join('');
   h+=Object.keys(GI).map(k=>card('item','ITEM','#8FB9DE',SV40(GI[k].svg,54),'#F2F8FD',GI[k].n,GI[k].d+' · 영업 시작 전에 사용',SV.gi[k]||0)).join('');
-  h+=Object.keys(BGMS).filter(b=>SV.bgms&&SV.bgms[b]).map(b=>card('item','BGM','#8FB9DE',pxs(PXJ.S.note,PXJ.P,54),'#F2F8FD',BGMS[b].n,BGMS[b].d,null,curB()===BGMS[b]?'<button class="act" disabled>재생 중</button>':`<button class="act" data-tr="${b}">이 곡 틀기</button>`)).join('');
+  h+=Object.keys(BGMS).filter(b=>SV.bgms&&SV.bgms[b]).map(b=>card('item','BGM','#8FB9DE',pxs(PXJ.S.note,PXJ.P,54),'#F2F8FD',BGMS[b].n,BGMS[b].d,null,userB()===BGMS[b]?'<button class="act" disabled>재생 중</button>':`<button class="act" data-tr="${b}">이 곡 틀기</button>`)).join('');
   h+=Object.keys(CPN).map(k=>card('cp','COUPON','#FF9EB8',SV40(CPN[k].svg,54),'#FFF1F5',CPN[k].n,k==='photo'?'원하는 손님의 폴라로이드 사진 1장을 열어요':'원하는 손님을 골라 져지 메이드 의상을 열어요',SV.cp[k]||0,SV.cp[k]>0?`<button class="act" data-use="${k}">쿠폰 쓰기</button>`:'')).join('');
   h+=Object.keys(THM).map(t=>{const n=thOwned(t);return card('decor','THEME','#86CF9A',themeIcon(t,60),'#F1FBF6',`${THM[t].n} 테마`,Object.keys(PART).map(sl=>`${SV.decor[t+'.'+sl]?'✓ ':''}${PART[sl]}`).join(' · '),n?null:0,n?`<button class="act" data-goto="deco">${n===3?'세트 입히러 가기':`${n} / 3 · 꾸미러 가기`}</button>`:'')}).join('');
   $('#bagGrid').innerHTML=h||'<p class="bempty">비어 있어요</p>';
