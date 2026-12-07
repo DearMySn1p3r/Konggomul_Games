@@ -1791,14 +1791,22 @@ $('#achBack').onclick=title;$('#bAch').onclick=()=>achView();
 achReady=true;achCheck();
 /* ---------- coupon codes ---------- */
 const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];let pool=Object.keys(CH).filter(id=>SV.owned[id]&&has(id));if(!pool.length)pool=Object.keys(CH).filter(has);
-  if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;return{msg:`${CH[id].name}의 폴라로이드를 받았어요!`,photo:id}}}};
+  if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;return{msg:`${CH[id].name}의 폴라로이드를 받았어요!`,photo:id}}},
+ NEWLOOK:{n:'랜덤 의상 1벌',fn:()=>randFit(Object.keys(OUTFITS).filter(k=>!OUTFITS[k].pick))},
+ MAIDTIME:{n:'랜덤 져지 메이드 1벌',fn:()=>randFit(['jersey'])},
+ DRESSUP:{n:'랜덤 컨셉 의상 1벌',fn:()=>randFit(['concept'])}};
+function randFit(keys){fixSkin();const opts=[];keys.filter(k=>OUTFITS[k]).forEach(k=>Object.keys(OUTFITS[k].img).forEach(id=>{if(CH[id]&&!hasOf(id,k))opts.push([id,k])}));
+  let pool=opts.filter(([id])=>SV.owned[id]);if(!pool.length)pool=opts;
+  if(!pool.length){SV.coins+=100;return{msg:'이 의상은 이미 다 모았어요! 대신 코인 +100'}}const[id,k]=pick(pool);SV.owned[id]=true;SV.skin[id]=SV.skin[id]||{};SV.skin[id][k]=1;SV.wear[id]=k;applySkins();
+  return{msg:`${CH[id].name}의 ${ofName(k,id)} 의상을 받았어요!`,outfit:[id,k]}}
 function codeView(){$('#cdIn').value='';$('#cdMsg').textContent='';$('#cdMsg').className='cdmsg';$('#ovCode').classList.add('on');setTimeout(()=>$('#cdIn').focus(),50)}
 $('#cdF').onsubmit=e=>{e.preventDefault();SV.codes=SV.codes||{};const k=$('#cdIn').value.toUpperCase().replace(/[^A-Z0-9]/g,''),m=$('#cdMsg');
   if(!k){m.textContent='쿠폰 번호를 입력해 주세요.';m.className='cdmsg no';return}
   const c=CODES[k];if(!c){m.textContent='없는 쿠폰 번호예요. 다시 확인해 주세요.';m.className='cdmsg no';beep(220,.12,'triangle');return}
   if(SV.codes[k]){m.textContent='이미 사용한 쿠폰이에요.';m.className='cdmsg no';beep(220,.12,'triangle');return}
   SV.codes[k]=1;const r=c.fn();save();stats();m.textContent=r.msg;m.className='cdmsg ok';jingle();
-  if(r.photo){setTimeout(()=>{$('#ovCode').classList.remove('on');showPhoto(r.photo,true)},500)}};
+  if(r.photo){setTimeout(()=>{$('#ovCode').classList.remove('on');showPhoto(r.photo,true)},500)}
+  if(r.outfit){const[id,k]=r.outfit;setTimeout(()=>{$('#ovCode').classList.remove('on');$('#phImg').src=OUTFITS[k].img[id];$('#phCap').textContent=`${CH[id].name}의 ${ofName(k,id)} 의상을 받았어요! 바로 입혀 뒀어요`;$('#ovPhoto').classList.add('on');fanfare()},500)}};
 $('#cdNo').onclick=()=>$('#ovCode').classList.remove('on');
 $('#bCode').onclick=()=>codeView();
 /* ---------- game items before a day ---------- */
