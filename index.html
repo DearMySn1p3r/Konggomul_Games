@@ -801,6 +801,9 @@ button.tchip.on{background:var(--ta);color:#fff;font-weight:700}
 .gt .t{width:72px;height:72px;border-radius:26px;background:linear-gradient(180deg,#fff,#FFF9F2);display:grid;place-items:center;position:relative;box-shadow:inset 0 -4px 0 #F3E8DA,inset 0 2px 0 #fff,0 0 0 1px #EFE5D6,0 8px 14px -10px var(--ta);transition:transform .1s}
 .gt:hover .t{transform:translateY(-2px)}.gt:active .t{transform:translateY(2px)}
 .gt.fav .t{background:linear-gradient(180deg,#fff,var(--tl));box-shadow:inset 0 -4px 0 var(--tln),inset 0 2px 0 #fff,0 0 0 2px var(--ta),0 8px 14px -10px var(--ta)}
+.gt.hate .t{opacity:.55}.gt .fx2{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:#8C7C84;color:#fff;font-size:11px;display:grid;place-items:center}
+.mini.hate{margin-top:10px}.mini .qm{font-family:'DM Sans',sans-serif;font-size:18px;color:var(--tm)}
+.gpop.bad{color:#8C7C84}
 .gt.fav span.nm{font-weight:700;color:var(--td)}
 .gt .c{position:absolute;right:-5px;top:-5px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#fff;color:var(--td);font-family:'DM Sans',sans-serif;font-size:11px;display:grid;place-items:center;box-shadow:0 0 0 1px var(--tln),0 2px 4px #8A623422}
 .gt .fh2{position:absolute;left:-6px;top:-7px;filter:drop-shadow(0 1px 0 #fff)}
@@ -1313,6 +1316,35 @@ Object.assign(window.KG_CSKINL,{
   taps:['꼬리 건드리지 마. 물 튄다.','진주 목걸이 끊어지면 네가 주워.','……나 지금 물 밖이라 피곤해.'],
   lv:['왔어. 오늘은 바다에서 왔어.','여기 조용해서 좋아. 파도 소리보다 낫네.','안 와서 해변에서 한참 기다렸잖아.','바다 밑엔 아무것도 없다고 생각했는데. ……네가 있는 데까지는 헤엄쳐 올게.']}});
 
+/* 싫어하는 선물 + 대사 */
+(function(){const H={
+ momo:['coffee','우웩, 써…! 이건 어른들이 마시는 거잖아. 사탕으로 바꿔 줘~'],
+ nix:['can','…통조림이요? 고양이 밥으로 착각하신 건 아니죠. 넣어 두세요.'],
+ aleph:['candy','설탕 결정 덩어리군요. 혈당 변동 폭이 예측 불가능해서 사양하겠습니다.'],
+ elysia:['mint','…코가 화해요. 이건 주인한테 돌려보내는 게 좋겠어요.'],
+ yeolhae:['macaron','마카롱이요? 부서질까 봐 신경 쓰이는 건 질색이에요. 됐어요.'],
+ swan:['coffee','…써. 쓴 약 다음으로 싫어.'],
+ abe:['can','통조림이라니. 제 식탁에 오를 물건이 아니군요. 치워 주시죠.'],
+ haewon:['tea','차는 우리는 데 시간이 걸려서 별로예요. 루틴에 없어요.'],
+ saedam:['coffee','으, 써! 나한테 이런 걸 주다니… 나 싫어하는 거 아니지?'],
+ sieun:['candy','…사탕은 이가 시려서요. 마음만 받을게요.'],
+ sugar:['mint','Ugh, 민트? 치약 맛은 사양이에요, boss.'],
+ camilla:['macaron','…너무 잘 부서져. 구조가 약해. 이건 별로야.'],
+ asa:['coffee','히익… 커피는 써서 못 마셔요… 밀크티면 좋았을 텐데…'],
+ clover:['can','통, 통조림이요…? 이건 좀… 아니, 괜찮아요! …아니, 사실 별로예요.'],
+ argent:['mint','민트는 제 검수 기준에서 탈락이에요! 혀가 너무 시려요.'],
+ sunwoo:['coffee','으앗, 쓰다! 사장님, 이건 장난이죠? 그쵸?'],
+ jehuon:['candy','……사탕이요. 단 건 질색이라고 말씀드렸던 것 같은데요.'],
+ mio:['cocoa','으, 너무 달아. 단 건 머리 아프다니까, 사장님.'],
+ yoko:['cocoa','이토록 단 음료는 제 규율에 맞지 않습니다. 정중히 사양하겠습니다.'],
+ ash:['tea','차는 우리는 거 귀찮아. 그냥 단 거 줘.']};
+ for(const id in H){const c=window.KG_CH[id];if(c){c.hate=H[id][0];c.giftBad=H[id][1]}}
+ const L=(o,id,t)=>{if(o&&o[id])o[id].giftBad=t};
+ const S={momo:'우웩, 써…! 메이드 모모는 쓴 거 금지야~',nix:'…이 옷 입고 통조림 받으니까 진짜 고양이 같잖아요. 사양할게요.',aleph:'설탕 덩어리입니다. 복장과 무관하게 사양하죠.',elysia:'…민트 향이 앞치마에 배어 버렸어요.',yeolhae:'마카롱? 이 꼴에 부스러기까지 흘리라고요?',swan:'…써. 앞치마로도 못 막아.',abe:'통조림이라니. 메이드 차림이어도 그건 받지 않아요.',haewon:'차는 루틴에 없어요. 의상이 바뀌어도요.',saedam:'으, 써! 예쁜 메이드한테 이런 걸 주다니!',sieun:'사탕은 이가 시려서요… 마음만 받을게요.',sugar:'민트? 레이스까지 시원해지겠네요. No thanks.',camilla:'…부서지는 건 싫어. 앞치마에 부스러기 떨어져.',asa:'히익, 커피는 메이드 하루도 못 마셔요…!',clover:'통조림은… 메이드 클로버도 별로예요!',argent:'민트는 위장 중에도 탈락이에요!',sunwoo:'으앗, 쓰다! 메이드한테 장난치기야?',jehuon:'……이 옷 입고 사탕이라니. 이중으로 곤란합니다.',mio:'으, 너무 달아. 리허설 전엔 사양할게.',yoko:'이 복장이어도 단 음료는 사양하겠습니다.',ash:'차 우리는 거 귀찮다니까. 이 옷이면 더.'};
+ const C={momo:'우웩, 써! 쉬는 시간에 이런 거 먹으면 졸려~',nix:'…바다에서 통조림이라니. 사양할게요.',aleph:'설탕 결정은 제과 재료로도 사양합니다.',elysia:'…민트는 잠이 깨서 싫어요.',yeolhae:'마카롱은 비 맞으면 눅눅해져요. 됐어요.',swan:'…써. 무대 전엔 더 싫어.',abe:'새해 첫 선물이 통조림이라니요.',haewon:'우주에서 차는 못 우려요. 패스.',saedam:'으, 써! 간호사한테도 이건 약이 아니야!',sieun:'사탕은… 천사 쪽도 악마 쪽도 사양이래요.',sugar:'민트? 고양이는 민트 싫어해요, boss.',camilla:'…벚꽃 아래선 부서지는 거 말고 통조림이 좋아.',asa:'히익, 커피는 마법으로도 안 달아져요…!',clover:'통조림은… 드레스랑 안 어울려요!',argent:'민트는 크리스마스 선물 목록에서 탈락이에요!',sunwoo:'으앗, 쓰다! 이건 트릭이야, 트릿이 아니라!',jehuon:'……사탕은 증거품으로도 사양합니다.',mio:'으, 휴가 중에 이렇게 단 건 무리야.',yoko:'축제여도 단 음료는 사양하겠습니다.',ash:'차는 물속에서 못 마셔. 단 거 줘.'};
+ for(const id in S)L(window.KG_SKINL,id,S[id]);for(const id in C)L(window.KG_CSKINL,id,C[id]);
+})();
+
 </script>
 <script>
 {
@@ -1452,7 +1484,7 @@ function drawMachine(){
 const RULES={many4:['토핑 4개 이상',s=>s.tops.length>=4],many5:['토핑 5개 이상',s=>s.tops.length>=5],many6:['토핑 6개 이상',s=>s.tops.length>=6],two:['토핑 종류 딱 2가지',s=>new Set(s.tops.map(t=>t.k)).size===2],tidy:['토핑 2가지 · 6개 이하',s=>new Set(s.tops.map(t=>t.k)).size===2&&s.tops.length<=6],exact2:['토핑 딱 2개',s=>s.tops.length===2],ice75:['얼음 70~80%',s=>s.ice>=70&&s.ice<=80],even:['토핑 개수 짝수',s=>s.tops.length>0&&s.tops.length%2===0],cream3:['아이스크림 3개 이상',s=>s.tops.filter(t=>t.k==='cream').length>=3],three:['토핑 3개 이상',s=>s.tops.length>=3],free:['토핑 1개 이상',s=>s.tops.length>=1]};
 const MLN={lots:'듬뿍',little:'조금',none:'빼고'};
 const CH=window.KG_CH||{};
-const SKIN=window.KG_SKIN||{},SKINL=window.KG_SKINL||{},LK=['hello','hurry','gone','react','bad','giftFav','giftOk','taps','lv'];
+const SKIN=window.KG_SKIN||{},SKINL=window.KG_SKINL||{},LK=['hello','hurry','gone','react','bad','giftFav','giftOk','giftBad','taps','lv'];
 for(const id in CH){const c=CH[id];c.img0=c.img;c.base={};LK.forEach(k=>c.base[k]=c[k])}
 /* 의상 목록: pick:true = 쿠폰으로 캐릭터를 골라서 열기 · pick:false = 가챠에서 캐릭터 랜덤으로 바로 열림 */
 const OUTFITS=Object.assign({jersey:{n:'져지 메이드',img:SKIN,lines:SKINL,pick:true},concept:{n:'컨셉 의상',names:window.KG_CNAME||{},img:window.KG_CSKIN||{},lines:window.KG_CSKINL||{},pick:false}},window.KG_OUTFITS||{});
@@ -1601,9 +1633,9 @@ function settle(id,gain){const before=SV.aff[id]||0;SV.aff[id]=Math.min(100,befo
 const MPOL=window.KG_MPOL||{};
 function pkChip(){const e=$('#dPoke2');if(!e||!D)return;const l=pkLeft(D);e.innerHTML=hsv(12,'#fff')+((SV.aff[D]||0)>=100?' MAX':l?` 콕 누르면 +1 · 오늘 ${l}번`:' 오늘 콕은 다 했어요');e.style.opacity=l&&(SV.aff[D]||0)<100?'':'.6'}
 function grantMax(){SV.mp=SV.mp||{};for(const id in SV.aff)if((SV.aff[id]||0)>=100&&MPOL[id])SV.mp[id]=1}
-function onMax(id){SV.mp=SV.mp||{};if(!MPOL[id]||SV.mp[id])return;SV.mp[id]=1;
-  if(typeof cur==='function'&&cur()==='detail')setTimeout(()=>showMax(id,true),700);else setTimeout(()=>toast(`♥ MAX! ${CH[id].name}의 기념 폴라로이드가 도감에 도착했어요`),900)}
-function showMax(id,isNew){unfit();$('#phImg').src=MPOL[id];$('#phCap').textContent=isNew?`♥ MAX 달성! ${CH[id].name}의 기념 폴라로이드를 받았어요`:`${CH[id].name} · ♥ MAX 기념 사진`;$('#ovPhoto').classList.add('on');if(isNew)fanfare()}
+function onMax(id){SV.mp=SV.mp||{};if(!MPOL[id]||SV.mp[id])return;SV.mp[id]=1;SV.coins+=100;setTimeout(()=>{try{stats()}catch(e){}},0);
+  if(typeof cur==='function'&&cur()==='detail')setTimeout(()=>showMax(id,true),700);else setTimeout(()=>toast(`♥ MAX! ${CH[id].name}의 기념 폴라로이드 도착 · 코인 +100`),900)}
+function showMax(id,isNew){unfit();$('#phImg').src=MPOL[id];$('#phCap').textContent=isNew?`♥ MAX 달성! ${CH[id].name}의 기념 폴라로이드를 받았어요 · 코인 +100`:`${CH[id].name} · ♥ MAX 기념 사진`;$('#ovPhoto').classList.add('on');if(isNew)fanfare()}
 const PK_MAX=3,pkLeft=id=>{SV.pk=SV.pk||{};const r=SV.pk[id];return r&&r[0]===SV.day?Math.max(0,PK_MAX-r[1]):PK_MAX};
 function serve(){
   if(S.done)return;S.done=true;stopHold();
@@ -1784,10 +1816,13 @@ function roll(){
   if(k==='decor'){const keys=Object.keys(DECOR),g=R()<.5?puKey():pick(keys);if(SV.decor[g]){SV.coins+=60;return{k,g,name:DECOR[g].n,desc:'중복 · 코인 +60'}}SV.decor[g]=true;return{k,g,name:DECOR[g].n,desc:thOwned(DECOR[g].th)===3?'테마 세트 완성!':'새 테마 조각!',shine:true,isDeco:true}}
   if(k==='jersey'||k==='concept'){fixSkin();const ok2=k,O=OUTFITS[ok2];k='outfit';
     if(!O.pick){const cand=Object.keys(O.img).filter(id=>CH[id]&&!hasOf(id,ok2)),own=cand.filter(id=>SV.owned[id]);
-      if(own.length){const id=pick(own);SV.skin[id]=SV.skin[id]||{};SV.skin[id][ok2]=1;return{k,id,o:ok2,name:`${CH[id].name} · ${ofName(ok2,id)}`,desc:'새 의상!',shine:true}}
+      if(own.length){const id=pick(own);SV.skin[id]=SV.skin[id]||{};SV.skin[id][ok2]=1;SV.coins+=100;return{k,id,o:ok2,name:`${CH[id].name} · ${ofName(ok2,id)}`,desc:'새 의상! · 코인 +100',shine:true}}
+      if(!cand.length){SV.coins+=1500;return{k:'coin',name:'코인 +1,500',desc:`${O.n} 전부 모음 · 코인으로 바꿨어요`,shine:true}}
       SV.coins+=80;return{k:'coin',name:'코인 +80',desc:`${O.n} 중복 · 코인으로 바꿨어요`}}
+    {const left=Object.keys(O.img).filter(id=>CH[id]&&!hasOf(id,ok2)).length-(SV.cp.outfit||0);if(left<=0){SV.coins+=1500;return{k:'coin',name:'코인 +1,500',desc:'져지 메이드 전부 모음 · 코인으로 바꿨어요',shine:true}}}
     SV.cp.outfit=(SV.cp.outfit||0)+1;return{k,name:CPN.outfit.n,desc:'가방에서 손님을 골라 쓰기',shine:true}}
-  if(k==='photo'){SV.cp[k]=(SV.cp[k]||0)+1;return{k,name:CPN[k].n,desc:'가방에서 원하는 손님에게 쓰기',shine:true}}
+  if(k==='photo'){fixDeco();const left=Object.keys(CH).filter(id=>POL[id]&&!SV.photo[id]).length-(SV.cp.photo||0);if(left<=0){SV.coins+=1500;return{k:'coin',name:'코인 +1,500',desc:'폴라로이드 전부 모음 · 코인으로 바꿨어요',shine:true}}
+    SV.cp[k]=(SV.cp[k]||0)+1;return{k,name:CPN[k].n,desc:'가방에서 원하는 손님에게 쓰기',shine:true}}
   const c=pick([20,30,40]);SV.coins+=c;return{k:'coin',name:`코인 +${c}`,desc:'콩고물 한 줌'}
 }
 function pull(n){
@@ -1869,10 +1904,11 @@ function pickPhoto(){fixDeco();document.querySelector('#ovPick h2').textContent=
   $('#pkS').textContent=ids.length?`사진 쿠폰 ${SV.cp.photo||0}장 · 도감이 열린 손님 중에서 골라요`:'지금 열 수 있는 사진이 없어요. 손님 도감을 더 열어 보세요!';
   $('#pkg').innerHTML=ids.map(id=>`<button class="pk" data-p="${id}"><span class="av" style="background:${CH[id].tone[1]}"><img src="${CH[id].img}" alt=""></span>${CH[id].name}</button>`).join('');
   $('#pkg').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>usePhoto(b.dataset.p));$('#ovPick').classList.add('on')}
-function usePhoto(id){if(!(SV.cp.photo>0))return;SV.cp.photo--;SV.photo[id]=1;save();$('#ovPick').classList.remove('on');showPhoto(id,true);if(cur()==='bag')bagUI();if(cur()==='detail'&&D===id)dbody()}
+function usePhoto(id){if(!(SV.cp.photo>0))return;SV.cp.photo--;SV.photo[id]=1;newBonus();save();$('#ovPick').classList.remove('on');showPhoto(id,true);if(cur()==='bag')bagUI();if(cur()==='detail'&&D===id)dbody()}
 function showFit(id,k,cap){const c=CH[id],pv=document.querySelector('#ovPhoto .phv');pv.classList.add('fit');pv.style.setProperty('--fg1','#fff');pv.style.setProperty('--fg2',c.tone[1]);pv.style.setProperty('--fgc',c.tone[0]);
   $('#phTag').textContent=`✦ ${ofName(k,id)}`;$('#phImg').src=OUTFITS[k].img[id];$('#phCap').textContent=cap;$('#ovPhoto').classList.add('on');fanfare()}
 const unfit=()=>document.querySelector('#ovPhoto .phv').classList.remove('fit');
+function newBonus(){SV.coins+=100;save();stats();setTimeout(()=>toast('새로 열었어요! 보너스 코인 +100'),600)}
 function showPhoto(id,isNew){unfit();$('#phImg').src=POL[id];$('#phCap').textContent=isNew?`${CH[id].name}의 사진을 열었어요!`:CH[id].name;$('#ovPhoto').classList.add('on');if(isNew)fanfare()}
 $('#pkNo').onclick=()=>$('#ovPick').classList.remove('on');
 $('#phOk').onclick=()=>$('#ovPhoto').classList.remove('on');
@@ -1886,7 +1922,7 @@ function pickOutfit(){fixSkin();pickMode='outfit';const ids=Object.keys(CH).filt
   $('#pkS').textContent=ids.length?`져지 메이드 쿠폰 ${SV.cp.outfit||0}장 · 도감이 열린 손님 중에서 골라요`:'지금 열 수 있는 의상이 없어요. 손님 도감을 더 열어 보세요!';
   $('#pkg').innerHTML=ids.map(id=>`<button class="pk" data-p="${id}"><span class="av" style="background:${CH[id].tone[1]}"><img src="${SKIN[id]}" alt="" style="filter:brightness(0);opacity:.15"></span>${CH[id].name}</button>`).join('');
   $('#pkg').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>useOutfit(b.dataset.p));$('#ovPick').classList.add('on')}
-function useOutfit(id){if(!(SV.cp.outfit>0))return;SV.cp.outfit--;fixSkin();SV.skin[id]=SV.skin[id]||{};SV.skin[id].jersey=1;SV.wear[id]='jersey';save();applySkins();$('#ovPick').classList.remove('on');
+function useOutfit(id){if(!(SV.cp.outfit>0))return;SV.cp.outfit--;fixSkin();SV.skin[id]=SV.skin[id]||{};SV.skin[id].jersey=1;newBonus();SV.wear[id]='jersey';save();applySkins();$('#ovPick').classList.remove('on');
   showFit(id,'jersey',`${CH[id].name}의 져지 메이드 의상을 열었어요!`);
   if(cur()==='bag')bagUI();if(cur()==='detail'&&D===id){$('#poke').innerHTML=`<img class="chr" src="${CH[id].img}" alt="">`;dbody()}}
 
@@ -2001,14 +2037,14 @@ function clEnd(){if(!CLS||CLS.end)return;CLS.end=true;clearInterval(CLS.tm);clea
 $('#bClean').onclick=()=>cleanView();$('#clBack').onclick=()=>{if(CLS&&!CLS.end){clearInterval(CLS.tm);clearTimeout(CLS.sp);CLS.end=true}title()};
 /* ---------- coupon codes ---------- */
 const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];const pool=Object.keys(CH).filter(has);
-  if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;return{msg:`${CH[id].name}의 폴라로이드를 받았어요!`,photo:id}}},
+  if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;SV.coins+=100;return{msg:`${CH[id].name}의 폴라로이드를 받았어요! 새 사진 보너스 코인 +100`,photo:id}}},
  NEWLOOK:{n:'랜덤 의상 1벌',fn:()=>randFit(Object.keys(OUTFITS).filter(k=>!OUTFITS[k].pick))},
  MAIDTIME:{n:'랜덤 져지 메이드 1벌',fn:()=>randFit(['jersey'])},
  DRESSUP:{n:'랜덤 컨셉 의상 1벌',fn:()=>randFit(['concept'])}};
 function randFit(keys){fixSkin();const opts=[];keys.filter(k=>OUTFITS[k]).forEach(k=>Object.keys(OUTFITS[k].img).forEach(id=>{if(CH[id]&&!hasOf(id,k))opts.push([id,k])}));
   const pool=opts;
-  if(!pool.length){SV.coins+=100;return{msg:'이 의상은 이미 다 모았어요! 대신 코인 +100'}}const[id,k]=pick(pool);SV.owned[id]=true;SV.skin[id]=SV.skin[id]||{};SV.skin[id][k]=1;SV.wear[id]=k;applySkins();
-  return{msg:`${CH[id].name}의 ${ofName(k,id)} 의상을 받았어요!`,outfit:[id,k]}}
+  if(!pool.length){SV.coins+=100;return{msg:'이 의상은 이미 다 모았어요! 대신 코인 +100'}}const[id,k]=pick(pool);SV.owned[id]=true;SV.skin[id]=SV.skin[id]||{};SV.skin[id][k]=1;SV.wear[id]=k;applySkins();SV.coins+=100;
+  return{msg:`${CH[id].name}의 ${ofName(k,id)} 의상을 받았어요! 새 의상 보너스 코인 +100`,outfit:[id,k]}}
 function codeView(){$('#cdIn').value='';$('#cdMsg').textContent='';$('#cdMsg').className='cdmsg';$('#ovCode').classList.add('on');setTimeout(()=>$('#cdIn').focus(),50)}
 $('#cdF').onsubmit=e=>{e.preventDefault();SV.codes=SV.codes||{};const k=$('#cdIn').value.toUpperCase().replace(/[^A-Z0-9]/g,''),m=$('#cdMsg');
   if(!k){m.textContent='쿠폰 번호를 입력해 주세요.';m.className='cdmsg no';return}
@@ -2081,8 +2117,8 @@ function dcard(){const c=CH[D],a=SV.aff[D]||0,no=Object.keys(CH).indexOf(D)+1;
 let VT=0;
 function dbody(){const c=CH[D],a=SV.aff[D]||0,el=$('#dbody');
   if(DT===0){el.innerHTML=`<p class="dintro">${c.intro}</p><div class="drow"><b>좋아해</b><span>${c.likes}</span></div><div class="drow"><b>싫어해</b><span>${c.dislikes}</span></div>
-   <div class="mini2"><div class="mini"><span class="i">${vicon('syrup',26,mixc(c.tone[0],'#FFFFFF',.45))}</span><span>최애 빙수<b>${c.favB}</b></span></div><div class="mini"><span class="i">${gico(c.fav,30)}</span><span>최애 선물<b>${SNM[c.fav]}</b></span></div></div>`}
-  else if(DT===1){el.innerHTML=`<div class="dsec"><b>선물하기</b><span>최애 ♥+5 · 그 외 ♥+2</span></div><div class="ggrid">${Object.keys(ITEMS).map(k=>{const n=SV.items[k]||0,f=k===c.fav;return`<button class="gt ${f?'fav':''}" data-g="${k}" ${n?'':'disabled'} aria-label="${ITEMS[k].n} 선물하기, ${n}개"><span class="t">${gico(k,48)}<span class="c">${n}</span>${f?`<span class="fh2">${hsv(20,'var(--ta)')}</span>`:''}</span><span class="nm">${SNM[k]}</span></button>`}).join('')}</div><p class="dnote">선물은 가챠에서 모을 수 있어요</p>`;
+   <div class="mini2"><div class="mini"><span class="i">${vicon('syrup',26,mixc(c.tone[0],'#FFFFFF',.45))}</span><span>최애 빙수<b>${c.favB}</b></span></div><div class="mini"><span class="i">${gico(c.fav,30)}</span><span>최애 선물<b>${SNM[c.fav]}</b></span></div></div>${c.hate?`<div class="mini hate"><span class="i">${SV.hk&&SV.hk[D]?gico(c.hate,30):'<b class="qm">?</b>'}</span><span>싫어하는 선물<b>${SV.hk&&SV.hk[D]?SNM[c.hate]:'??? · 선물해 보면 알 수 있어요'}</b></span></div>`:''}`}
+  else if(DT===1){el.innerHTML=`<div class="dsec"><b>선물하기</b><span>최애 ♥+5 · 그 외 ♥+2 · 싫어하는 건 ♥-1</span></div><div class="ggrid">${Object.keys(ITEMS).map(k=>{const n=SV.items[k]||0,f=k===c.fav,hk=k===c.hate&&SV.hk&&SV.hk[D];return`<button class="gt ${f?'fav':''} ${hk?'hate':''}" data-g="${k}" ${n?'':'disabled'} aria-label="${ITEMS[k].n} 선물하기, ${n}개"><span class="t">${gico(k,48)}<span class="c">${n}</span>${f?`<span class="fh2">${hsv(20,'var(--ta)')}</span>`:''}${hk?'<span class="fx2">✕</span>':''}</span><span class="nm">${SNM[k]}</span></button>`}).join('')}</div><p class="dnote">선물은 가챠에서 모을 수 있어요</p>`;
    el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>give(b.dataset.g))}
   else if(DT===2){fixSkin();const w=OUTFITS[SV.wear[D]]&&hasOf(D,SV.wear[D])?SV.wear[D]:'',list=Object.keys(OUTFITS).filter(k=>OUTFITS[k].img[D]),n=1+list.filter(k=>hasOf(D,k)).length;
    const card=(key,img,label,on,lock)=>`<button class="ofc ${on?'on':''} ${lock?'lock':''}" data-of="${key}" ${lock?'disabled':''}><span class="ofi"><img class="chr" src="${img}" alt="">${on?`<span class="bd">${hsv(10,'#fff')} 착용 중</span>`:''}${lock?'<span class="lk2">✦</span>':''}</span><b>${label}</b></button>`;
@@ -2111,10 +2147,12 @@ function refreshAff(){$('#affb').innerHTML=affHTML(SV.aff[D]||0)}
 function float(e){const st=$('#dst'),r=st.getBoundingClientRect(),k=r.width/1184,h=document.createElement('span');h.className='fh';h.innerHTML=hsv(22+Math.round(R()*10),'var(--ta)');
   const x=e&&e.clientX&&e.target.closest('#poke')?(e.clientX-r.left)/k-14:380+(R()*120-60),y=e&&e.clientY&&e.target.closest('#poke')?(e.clientY-r.top)/k-20:220+R()*60;
   h.style.left=x+'px';h.style.top=y+'px';st.appendChild(h);setTimeout(()=>h.remove(),950)}
-function give(k){const c=CH[D];if(!(SV.items[k]>0))return;SV.items[k]--;AST().gifts++;const f=k===c.fav,g=f?5:2;const up=settle(D,g);save();
-  say(f?c.giftFav:c.giftOk);if(up){jingle();toast(`호감도 · ${LVN[lvOf(SV.aff[D])]}!`)}else beep(1046,.1,'triangle');
-  const p=document.createElement('div');p.className='gpop';p.innerHTML=`${gico(k,30)}+${g}`;$('#dst').appendChild(p);setTimeout(()=>p.remove(),1700);
-  refreshAff();dbody();for(let i=0;i<(f?4:2);i++)setTimeout(()=>float(),i*120)}
+function give(k){const c=CH[D];if(!(SV.items[k]>0))return;SV.items[k]--;AST().gifts++;const f=k===c.fav,h=k===c.hate,g=f?5:h?-1:2;let up=false;
+  if(h){SV.aff[D]=Math.max(0,(SV.aff[D]||0)-1);SV.hk=SV.hk||{};SV.hk[D]=1}else up=settle(D,g);save();
+  say(f?c.giftFav:h?(c.giftBad||c.giftOk):c.giftOk);if(up){jingle();toast(`호감도 · ${LVN[lvOf(SV.aff[D])]}!`)}else if(h){beep(260,.18,'triangle');setTimeout(()=>beep(200,.2,'triangle'),140)}else beep(1046,.1,'triangle');
+  if(h){const img=$('#poke img');if(img){img.classList.remove('squish');void img.offsetWidth;img.classList.add('squish')}}
+  const p=document.createElement('div');p.className='gpop'+(h?' bad':'');p.innerHTML=`${gico(k,30)}${h?'-1':'+'+g}`;$('#dst').appendChild(p);setTimeout(()=>p.remove(),1700);
+  refreshAff();dbody();if(!h)for(let i=0;i<(f?4:2);i++)setTimeout(()=>float(),i*120)}
 function poke(e){
   const c=CH[D],before=SV.aff[D]||0;AST().pokes++;const left=pkLeft(D);let up=false;if(left>0&&before<100){const r=SV.pk[D];SV.pk[D]=[SV.day,(r&&r[0]===SV.day?r[1]:0)+1];up=settle(D,1)}save();pkChip();
   const img=$('#poke img');img.classList.remove('squish');void img.offsetWidth;img.classList.add('squish');
