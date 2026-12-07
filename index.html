@@ -523,7 +523,8 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 <form id="cdF" class="cdrow" autocomplete="off"><label class="sr" for="cdIn">쿠폰 번호</label><input id="cdIn" class="cdin" placeholder="쿠폰 번호를 입력해 주세요" maxlength="24" spellcheck="false"><button class="p fr cdgo" type="submit">받기</button></form>
 <p class="cdmsg" id="cdMsg" aria-live="polite"></p><div class="grb"><button class="w fr" id="cdNo">닫기</button></div></div></div>
 <style>
-.cdrow{display:flex;gap:8px;margin:4px 0 0}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cdrow{display:flex;gap:8px;margin:4px 0 0;align-items:center}
 .cdin{flex:1;height:48px;border-radius:999px;border:0;background:#FFF7FA;box-shadow:inset 0 0 0 1.5px #FFD3DF;padding:0 18px;font:600 15px 'DM Sans','Noto Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6B5664;outline:none}
 .cdin:focus{box-shadow:inset 0 0 0 2px #FF9EB8}
 .cdin::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:#C3AEB9}
