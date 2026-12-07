@@ -757,6 +757,9 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 .dscene .dots{position:absolute;inset:0;background-image:radial-gradient(#FFFFFF99 1.6px,transparent 1.7px);background-size:22px 22px}
 .dscene .floor{position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(var(--tf1),var(--tf2))}
 .dscene .glow{position:absolute;left:380px;top:70px;width:560px;height:560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#FFFFFFE6 0 36%,#FFFFFF00 70%)}
+.dnav{position:absolute;top:290px;z-index:6;width:52px;height:52px;border-radius:50%;background:#ffffffE6;color:var(--ta);font-size:30px;line-height:1;display:grid;place-items:center;box-shadow:0 0 0 2px var(--tln),0 10px 20px -12px var(--ta);transition:transform .15s,background .15s;padding-bottom:4px}
+.dnav:hover{transform:scale(1.08);background:#fff}.dnav:active{transform:scale(.95)}
+.dnav.l{left:28px}.dnav.r{left:660px}.dnav[hidden]{display:none}
 .dback{position:absolute;left:20px;top:18px;z-index:5;height:34px;padding:0 14px;border-radius:999px;background:#FFFFFFE6;box-shadow:0 0 0 1px var(--tln);font-size:12px;color:var(--td)}
 .dtop{position:absolute;left:380px;top:18px;transform:translateX(-50%);z-index:5;display:flex;gap:6px}
 .tchip{height:28px;padding:0 12px;border-radius:999px;background:var(--ts);display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--td);font-weight:500;white-space:nowrap}
@@ -847,6 +850,7 @@ button.tchip.on{background:var(--ta);color:#fff;font-weight:700}
 <button class="dback" id="detBack">‹ 도감</button>
 <div class="dtop"><button class="tchip on" id="dPoke2"></button><button class="tchip" id="dReplay">♪ 대사 다시 듣기</button></div>
 <button id="poke"></button>
+<button class="dnav l" id="dPrev" aria-label="이전 손님">‹</button><button class="dnav r" id="dNext2" aria-label="다음 손님">›</button>
 <div class="ddlg" aria-live="polite"><span class="nm" id="dnm"></span><span id="dline"></span><span class="hz" id="dhz"></span></div>
 <div class="dcard" id="dcard"></div>
 </div></div>
@@ -1758,6 +1762,7 @@ function esc(){
   if(v==='play'&&!S){title()}
 }
 addEventListener('keydown',e=>{
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&cur()==='detail'&&detailNav&&!document.querySelector('.ov.on')&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();detailNav(e.key==='ArrowLeft'?-1:1);return}
   if(e.key==='Escape'){e.preventDefault();esc();return}
   if(e.code==='Space'&&S&&S.step===0&&cur()==='play'&&!paused&&!S.done){e.preventDefault();if(!e.repeat)startHold()}
 });
@@ -2133,12 +2138,17 @@ function theme(c){const[a,l]=c.tone,el=$('#dst').style,set=(k,v)=>el.setProperty
   set('--ta',a);set('--tl',l);set('--td',mixc(a,'#2A2520',.35));set('--ts',mixc(l,'#FFFFFF',.35));set('--tm',mixc(a,'#FFFFFF',.55));
   set('--tw1',mixc(l,'#FFFFFF',.55));set('--tw2',mixc(l,'#FFFFFF',.3));set('--tf1',mixc(a,'#FFFFFF',.78));set('--tf2',mixc(a,'#FFFFFF',.66));set('--tln',mixc(l,'#C9B8A8',.25));set('--tb',mixc(l,'#FFFFFF',.55))}
 function say(t){$('#dline').textContent=t}
-function detail(id){D=id;DT=0;show('detail');const c=CH[id];theme(c);fitBox('#dwrap','#dst',640);
+function detail(id,keepTab){D=id;if(!keepTab)DT=0;show('detail');const c=CH[id];theme(c);fitBox('#dwrap','#dst',640);
   $('#poke').innerHTML=`<img class="chr" src="${c.img}" alt="${c.name}">`;$('#poke').setAttribute('aria-label',`${c.name} 콕 누르기`);
   $('#dnm').textContent=c.name;$('#dhz').innerHTML=hsv(13,'var(--tm)');pkChip();
   say(c.lv[lvOf(SV.aff[id]||0)]);dcard();
+  {const L=Object.keys(CH).filter(k=>SV.owned[k]),i=L.indexOf(id),one=L.length<2;['#dPrev','#dNext2'].forEach(s=>$(s).hidden=one);
+   const go=d=>{const n=L[(i+d+L.length)%L.length];if(n&&n!==id){beep(990,.04,'triangle');const tab=DT;detail(n,true);DT=tab;dbody&&dcardTab()}};
+   $('#dPrev').onclick=()=>go(-1);$('#dNext2').onclick=()=>go(1);detailNav=go}
   $('#poke').onclick=e=>poke(e);$('#dPoke2').onclick=e=>poke(e);$('#dReplay').onclick=()=>{say(CH[D].lv[lvOf(SV.aff[D]||0)]);beep(880,.05,'triangle')};
 }
+let detailNav=null;
+function dcardTab(){document.querySelectorAll('.dtabs [data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t===DT));try{dbody()}catch(e){}}
 function affHTML(a){const l=lvOf(a),TH=[0,20,50,100];
   const mk=TH.map((t,i)=>{const s=i===l?20:15;return`<span class="mk" style="left:calc(${t}% - ${s/2}px);top:${-(s-12)/2}px">${hsv(s,a>=t?'var(--ta)':'#fff',a>=t?0:'var(--tm)')}</span>`}).join('');
   const lb=TH.map((t,i)=>`<span class="${i===l?'on':''}" style="left:${t}%;transform:translateX(${t===0?'0':t===100?'-100%':'-50%'})">${['처음','단골','친한 사이','MAX'][i]}</span>`).join('');
