@@ -122,6 +122,7 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 <button class="mi" id="bGacha"><span class="h" aria-hidden="true">❤︎</span><span>가챠</span><span class="m" id="freeTag">FREE</span></button>
 <button class="mi" id="bBag"><span class="h" aria-hidden="true">❤︎</span><span>가방</span><span class="m" id="mBag"></span></button>
 <button class="mi" id="bDeco"><span class="h" aria-hidden="true">❤︎</span><span>가게 꾸미기</span><span class="m" id="mDeco"></span></button>
+<button class="mi" id="bCode"><span class="h" aria-hidden="true">❤︎</span><span>쿠폰</span><span class="m"></span></button>
 <button class="mi" id="bHow"><span class="h" aria-hidden="true">❤︎</span><span>게임 방법</span><span class="m"></span></button>
 <button class="mi" id="bSet"><span class="h" aria-hidden="true">❤︎</span><span>설정</span><span class="m"></span></button>
 </nav>
@@ -517,6 +518,18 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 .pho .lk{width:176px;height:256px;border-radius:8px;background:#fff;border:1.5px dashed var(--tln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--mut);text-align:center;transform:rotate(-2.5deg)}
 .pho .lk i{width:48px;height:48px;border-radius:50%;background:var(--ts);display:grid;place-items:center;font-style:normal;color:var(--ta);font-size:20px}
 .pho button.u{height:34px;padding:0 16px;border-radius:999px;background:var(--ta);color:#fff;font-size:12px;font-weight:700}
+</style>
+<div class="ov" id="ovCode"><div class="dcv" style="width:min(460px,100%)"><h2>쿠폰</h2><p>받은 쿠폰 번호를 입력하면 선물을 받을 수 있어요.</p>
+<form id="cdF" class="cdrow" autocomplete="off"><label class="sr" for="cdIn">쿠폰 번호</label><input id="cdIn" class="cdin" placeholder="쿠폰 번호를 입력해 주세요" maxlength="24" spellcheck="false"><button class="p fr cdgo" type="submit">받기</button></form>
+<p class="cdmsg" id="cdMsg" aria-live="polite"></p><div class="grb"><button class="w fr" id="cdNo">닫기</button></div></div></div>
+<style>
+.cdrow{display:flex;gap:8px;margin:4px 0 0}
+.cdin{flex:1;height:48px;border-radius:999px;border:0;background:#FFF7FA;box-shadow:inset 0 0 0 1.5px #FFD3DF;padding:0 18px;font:600 15px 'DM Sans','Noto Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6B5664;outline:none}
+.cdin:focus{box-shadow:inset 0 0 0 2px #FF9EB8}
+.cdin::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:#C3AEB9}
+.cdgo{height:48px;padding:0 22px;border-radius:999px;background:linear-gradient(180deg,#FFB3C6,#FF8FAE);color:#fff;font-size:14px;box-shadow:inset 0 -4px 0 #E87A99}
+.cdmsg{min-height:20px;margin:12px 4px 0;font-size:12px;color:#9C7E92}
+.cdmsg.ok{color:#3FA27C}.cdmsg.no{color:#E07A98}
 </style>
 <div class="ov" id="ovItems"><div class="dcv" style="width:min(520px,100%)"><h2>오늘 쓸 아이템</h2><p>영업 시작 전에 하나씩 골라 쓸 수 있어요. 쓴 아이템은 사라져요.</p><div class="its" id="its"></div><div class="grb"><button class="w fr" id="itSkip">안 쓰고 시작</button><button class="p fr" id="itGo">영업 시작 ▶</button></div></div></div>
 
@@ -1218,6 +1231,7 @@ function esc(){
   if(ovOpen('ovDeco')){$('#dcOk').click();return}
   if(ovOpen('ovPhoto')){$('#phOk').click();return}
   if(ovOpen('ovPick')){$('#pkNo').click();return}
+  if(ovOpen('ovCode')){$('#cdNo').click();return}
   if(ovOpen('ovItems')){$('#ovItems').classList.remove('on');return}
   const v=cur();
   if(v==='play'&&S&&!ovOpen('ovDay')){pause(!paused);return}
@@ -1396,6 +1410,19 @@ function showPhoto(id,isNew){$('#phImg').src=POL[id];$('#phCap').textContent=isN
 $('#pkNo').onclick=()=>$('#ovPick').classList.remove('on');
 $('#phOk').onclick=()=>$('#ovPhoto').classList.remove('on');
 $('#ovPhoto').onclick=e=>{if(e.target.id==='ovPhoto')$('#ovPhoto').classList.remove('on')};
+
+/* ---------- coupon codes ---------- */
+const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];let pool=Object.keys(CH).filter(id=>SV.owned[id]&&has(id));if(!pool.length)pool=Object.keys(CH).filter(has);
+  if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;return{msg:`${CH[id].name}의 폴라로이드를 받았어요!`,photo:id}}}};
+function codeView(){$('#cdIn').value='';$('#cdMsg').textContent='';$('#cdMsg').className='cdmsg';$('#ovCode').classList.add('on');setTimeout(()=>$('#cdIn').focus(),50)}
+$('#cdF').onsubmit=e=>{e.preventDefault();SV.codes=SV.codes||{};const k=$('#cdIn').value.toUpperCase().replace(/[^A-Z0-9]/g,''),m=$('#cdMsg');
+  if(!k){m.textContent='쿠폰 번호를 입력해 주세요.';m.className='cdmsg no';return}
+  const c=CODES[k];if(!c){m.textContent='없는 쿠폰 번호예요. 다시 확인해 주세요.';m.className='cdmsg no';beep(220,.12,'triangle');return}
+  if(SV.codes[k]){m.textContent='이미 사용한 쿠폰이에요.';m.className='cdmsg no';beep(220,.12,'triangle');return}
+  SV.codes[k]=1;const r=c.fn();save();stats();m.textContent=r.msg;m.className='cdmsg ok';jingle();
+  if(r.photo){setTimeout(()=>{$('#ovCode').classList.remove('on');showPhoto(r.photo,true)},500)}};
+$('#cdNo').onclick=()=>$('#ovCode').classList.remove('on');
+$('#bCode').onclick=()=>codeView();
 /* ---------- game items before a day ---------- */
 let useIt={};
 function preDay(){SV.gi=SV.gi||{};const has=Object.keys(GI).some(k=>SV.gi[k]>0);if(!has){startDay();return}
