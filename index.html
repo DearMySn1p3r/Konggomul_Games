@@ -504,10 +504,10 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 <div class="ov" id="ovPick"><div class="dcv" style="width:min(720px,100%)"><h2>누구의 사진을 열까요?</h2><p id="pkS"></p><div class="pkg" id="pkg"></div><div class="grb"><button class="w fr" id="pkNo">닫기</button></div></div></div>
 <div class="ov" id="ovPhoto"><div class="phv"><img id="phImg" alt=""><p id="phCap"></p><button class="p fr" id="phOk">좋아요!</button></div></div>
 <style>
-.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;max-height:52vh;overflow:auto;padding:4px}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;max-height:52vh;overflow:auto;padding:4px}
 .pk{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:20px;background:#FFF7FA;font-size:12px}
-.pk .av{width:70px;height:70px;border-radius:50%;overflow:hidden;display:flex;justify-content:center;background:#fff}
-.pk .av img{height:170px;width:auto;margin-top:6px}
+.pk .av{width:84px;height:104px;border-radius:20px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:#fff}
+.pk .av img{height:96px;width:auto;max-width:80px;object-fit:contain;object-position:bottom;margin-bottom:2px}
 .pk:hover{background:#FFE6EE}
 .phv{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;animation:rcin .45s cubic-bezier(.2,1.4,.4,1)}
 .phv img{max-height:72vh;max-width:min(480px,90vw);width:auto;border-radius:6px;transform:rotate(-2deg);box-shadow:0 40px 70px -30px #2A252099}
