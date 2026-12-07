@@ -1796,7 +1796,7 @@ const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const 
  MAIDTIME:{n:'랜덤 져지 메이드 1벌',fn:()=>randFit(['jersey'])},
  DRESSUP:{n:'랜덤 컨셉 의상 1벌',fn:()=>randFit(['concept'])}};
 function randFit(keys){fixSkin();const opts=[];keys.filter(k=>OUTFITS[k]).forEach(k=>Object.keys(OUTFITS[k].img).forEach(id=>{if(CH[id]&&!hasOf(id,k))opts.push([id,k])}));
-  let pool=opts.filter(([id])=>SV.owned[id]);if(!pool.length)pool=opts;
+  const pool=opts;
   if(!pool.length){SV.coins+=100;return{msg:'이 의상은 이미 다 모았어요! 대신 코인 +100'}}const[id,k]=pick(pool);SV.owned[id]=true;SV.skin[id]=SV.skin[id]||{};SV.skin[id][k]=1;SV.wear[id]=k;applySkins();
   return{msg:`${CH[id].name}의 ${ofName(k,id)} 의상을 받았어요!`,outfit:[id,k]}}
 function codeView(){$('#cdIn').value='';$('#cdMsg').textContent='';$('#cdMsg').className='cdmsg';$('#ovCode').classList.add('on');setTimeout(()=>$('#cdIn').focus(),50)}
