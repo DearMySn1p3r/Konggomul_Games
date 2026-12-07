@@ -1538,7 +1538,8 @@ $('#logo').onclick=()=>{if(cur()==='play'&&S&&!ovOpen('ovDay'))pause(true);else{
 let S=null,tmr=0,paused=false;
 function endRun(){S=null;stopHold();clearInterval(tmr);tmr=0;paused=false;['ovRes','ovDay','ovPause'].forEach(i=>$('#'+i).classList.remove('on'))}
 function closeAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('on'))}
-function startDay(u,endless){u=u||{};endRun();const T=DAYT;S={n:0,score:0,earn:0,scores:[],combo:0,best:0,T,TMAX:T,ended:false,buff:{...u},endless:!!endless,lives:3,peakMax:0,peakCoins:0};livesUI();peakUI();applyDeco();nextGuest();const nm=Object.keys(u).map(k=>GI[k].n);if(nm.length)setTimeout(()=>toast(`${nm.join(' · ')} 사용 중!`),400)}
+const ENDT=120;
+function startDay(u,endless){u=u||{};endRun();const T=endless?ENDT:DAYT;S={n:0,score:0,earn:0,scores:[],combo:0,best:0,T,TMAX:T,ended:false,buff:{...u},endless:!!endless,lives:3,peakMax:0,peakCoins:0};livesUI();peakUI();applyDeco();nextGuest();const nm=Object.keys(u).map(k=>GI[k].n);if(nm.length)setTimeout(()=>toast(`${nm.join(' · ')} 사용 중!`),400)}
 function nextGuest(){
   const pool=Object.keys(CH),p2=pool.filter(k=>k!==S.last);const id=pick(p2);S.last=id;
   const c=CH[id],o=c.order();
@@ -1547,7 +1548,6 @@ function nextGuest(){
   $('#ovRes').classList.remove('on');show('play');fitScene();stats();
   $('#gglow').style.background=`radial-gradient(circle,${c.tone[1]} 0 45%,${c.tone[1]}00 70%)`;
   $('#guest').innerHTML=`<img class="chr bob" src="${c.img}" alt="${c.name}">`;
-  if(S.endless){S.TMAX=S.T=Math.max(16,48-S.n*1.6)}
   combo();bubble(S.first?c.hello+' '+o.text:o.text);paint();panel();timerUI();
   beep(988,.06);setTimeout(()=>beep(1318,.08),90);
   clearInterval(tmr);tmr=setInterval(tick,100);
@@ -1555,7 +1555,7 @@ function nextGuest(){
 function tick(){
   if(!S||S.done||paused||S.ended)return;
   S.T=Math.max(0,S.T-.1);S.spent+=.1;timerUI();
-  if(!S.hurried&&S.spent>=(S.endless?S.TMAX*.6:25)){S.hurried=true;bubble(S.c.hurry);const g=$('#guest img');g.classList.remove('bob');void g.offsetWidth;g.classList.add('shake')}
+  if(!S.hurried&&S.spent>=(S.endless?18:25)){S.hurried=true;bubble(S.c.hurry);const g=$('#guest img');g.classList.remove('bob');void g.offsetWidth;g.classList.add('shake')}
   if(S.T<=10&&Math.round(S.T*10)%10===0)beep(1500,.03,'square',.02);
   if(S.T<=0)timeUp();
 }
@@ -1564,7 +1564,7 @@ function combo(){const e=$('#combo');e.classList.toggle('off',S.combo<2);e.textC
 const peakLv=()=>!S||!S.endless?0:S.combo>=15?3:S.combo>=10?2:S.combo>=5?1:0,PEAKM=[1,1.5,2,3],PEAKN=['','PEAK TIME','SUPER PEAK','MEGA PEAK'];
 function peakUI(){const e=$('#peak');if(!e)return;const l=peakLv();e.hidden=!l;if(!l){e.dataset.l='0';return}
   if(e.dataset.l!==String(l)){e.dataset.l=String(l);e.className='peak'+(l>1?' l'+l:'');void e.offsetWidth;$('#peakT').textContent=PEAKN[l];$('#peakM').textContent=`코인 ×${PEAKM[l]}`;try{fanfare()}catch(_){}toast(`${PEAKN[l]}! 손님이 몰려와요 · 코인 ×${PEAKM[l]}`)}}
-function livesUI(){const e=$('#lives');if(!e)return;e.hidden=!(S&&S.endless);if(e.hidden)return;e.innerHTML=[0,1,2].map(i=>hsv(14,i<S.lives?'#FF8FAE':'#fff',i<S.lives?0:'#E3D3C3')).join('')}
+function livesUI(){const e=$('#lives');if(!e)return;e.hidden=true;if(e.hidden)return;e.innerHTML=[0,1,2].map(i=>hsv(14,i<S.lives?'#FF8FAE':'#fff',i<S.lives?0:'#E3D3C3')).join('')}
 function bubble(t){const c=S.c;$('#bub').innerHTML=`<div class="nm"><b>${c.name}</b>${S.first?'<span class="tag" style="background:var(--yl);color:var(--ink)">NEW</span>':''}</div>${t}`}
 const milkLv=()=>S.milk.size===0?'none':S.milk.size<15?'little':'lots';
 function ticket(){
@@ -1667,7 +1667,7 @@ function serve(){
   const tip=star>=2&&R()<(S.buff&&S.buff.ribbon?.45:.14)+(star===3?.06:0)?pick([10,15,20,30]):0;
   const first=!SV.met[S.id];SV.met[S.id]=true;const lvUp=settle(S.id,gain);
   SV.coins+=coins+tip;SV.served[S.id]=(SV.served[S.id]||0)+1;{const t=AST();t.earn+=coins+tip;t.tips=(t.tips||0)+(tip?1:0);if(star===3)t.perfect++;t.combo=Math.max(t.combo,S.combo)}save();
-  S.score+=tot;S.earn+=coins+tip;S.scores.push(tot);if(pl){S.peakMax=Math.max(S.peakMax,pl);S.peakCoins+=coins-Math.round(coins/pm)}if(S.endless&&star===0){S.lives--;livesUI()}stats();combo();
+  S.score+=tot;S.earn+=coins+tip;S.scores.push(tot);if(pl){S.peakMax=Math.max(S.peakMax,pl);S.peakCoins+=coins-Math.round(coins/pm)}if(S.endless){if(star===0){S.T=Math.max(0,S.T-5);setTimeout(()=>toast('Oops… 시간 -5초!'),300)}else if(star===3){S.T+=3;setTimeout(()=>toast('Perfect! 시간 +3초'),300)}timerUI()}stats();combo();
   const line=lemon?c.bad:c.react[star];bubble(line);
   const gi=$('#guest img');gi.classList.remove('bob','shake');void gi.offsetWidth;gi.classList.add(star>=2?'hop':'shake');
   star>=2?jingle():beep(220,.25,'triangle');
@@ -1684,30 +1684,30 @@ function serve(){
   <p class="bub"><b>${c.name}</b>${line}</p>
   <div class="rcp"><div class="nm">${hsv(12,ta)} ${name}</div>
   ${row('얼음 양',a+'/30',a===30)}${row('맛 · '+FL[o.fl].n,b+'/30',b===30)}${row('토핑 · '+o.tp.map(t=>TP[t]).join(', ')+' ('+o.ruleName+')',ct+'/30',ct===30)}${row('연유 · '+MLN[o.milk],d+'/10',d===10)}
-  ${lemon?row('레몬 감점','-40',false,true):''}${row('스피드 · '+S.spent.toFixed(1)+'초',`+${speed}`,speed>=15)}${cb?row('콤보 ×'+S.combo,'+'+cb,true):''}${pl?`<div class="rw ok tip"><i>✦</i><span>${PEAKN[pl]} · 코인 ×${pm}</span><em></em></div>`:''}${S.endless&&star===0?row('엔드리스 · 하트 -1',S.lives+' / 3',false,true):''}${tip?`<div class="rw ok tip"><i>♥</i><span>${c.name}의 팁</span><em>${coinSvg}+${tip}</em></div>`:''}
+  ${lemon?row('레몬 감점','-40',false,true):''}${row('스피드 · '+S.spent.toFixed(1)+'초',`+${speed}`,speed>=15)}${cb?row('콤보 ×'+S.combo,'+'+cb,true):''}${pl?`<div class="rw ok tip"><i>✦</i><span>${PEAKN[pl]} · 코인 ×${pm}</span><em></em></div>`:''}${S.endless&&star===0?row('엔드리스 · 시간','-5초',false,true):''}${S.endless&&star===3?row('엔드리스 · Perfect 보너스','+3초',true):''}${tip?`<div class="rw ok tip"><i>♥</i><span>${c.name}의 팁</span><em>${coinSvg}+${tip}</em></div>`:''}
   <div class="tot"><span class="sc">SCORE<b>${tot}</b></span><span class="cn">${coinSvg}+${coins}</span></div></div>
   ${SV.owned[S.id]?`<div class="af">${hsv(16,ta)}<span>호감도</span><span class="bar"><i style="width:${SV.aff[S.id]}%"></i></span><b>+${gain}</b></div>`:`<p class="lk">${c.name}의 도감은 아직 잠겨 있어요 · 호감도 +${gain}은 저장됐어요</p>`}
   ${lvUp&&SV.owned[S.id]?`<p class="up">호감도가 올라 새 대사가 열렸어요!</p>`:''}
-  <button class="nx" id="rNext">${S.endless?(S.lives<=0?'GAME OVER':'NEXT GUEST'):S.n>=GUESTS-1?'CLOSE SHOP':'NEXT GUEST'} ▶</button>`;
+  <button class="nx" id="rNext">${S.endless?(S.T<=0?'FINISH':'NEXT GUEST'):S.n>=GUESTS-1?'CLOSE SHOP':'NEXT GUEST'} ▶</button>`;
   setTimeout(()=>{if(!S||S.ended)return;$('#ovRes').classList.add('on');$('#rNext').focus();if(tip){toast(`${c.name}이(가) 팁 ${tip}코인을 두고 갔어요!`);try{jingle()}catch(e){}}},700);
   $('#rNext').onclick=next;
+  if(S.endless){const me=S.n;setTimeout(()=>{if(S&&S.endless&&S.n===me&&S.done&&!S.ended)next()},1700)}
 }
 function timeUp(){
-  if(S.endless){if(S.done)return;S.done=true;stopHold();clearInterval(tmr);tmr=0;S.combo=0;combo();S.lives--;livesUI();bubble(S.c.gone);const g=$('#guest img');g.classList.remove('bob','shake');void g.offsetWidth;g.classList.add('leave');if(!SV.met[S.id]){SV.met[S.id]=true;save()}
-    beep(300,.2,'triangle');toast(S.lives>0?`손님이 그냥 갔어요… 하트 ${S.lives}개 남음`:'하트를 다 잃었어요!');setTimeout(()=>{if(!S)return;if(S.lives<=0)endlessEnd();else{S.n++;nextGuest()}},1300);return}
+  if(S.endless){if(S.ended)return;S.ended=true;S.done=true;stopHold();clearInterval(tmr);tmr=0;$('#ovRes').classList.remove('on');beep(300,.2,'triangle');setTimeout(()=>beep(200,.3,'triangle'),200);toast('TIME UP! 타임어택 종료!');setTimeout(()=>{if(S)endlessEnd()},1300);return}
   if(S.ended)return;S.ended=true;stopHold();clearInterval(tmr);tmr=0;
   if(!S.done){S.done=true;bubble(S.c.gone);const gi=$('#guest img');gi.classList.remove('bob','shake');void gi.offsetWidth;gi.classList.add('leave');if(!SV.met[S.id]){SV.met[S.id]=true;save()}}
   $('#ovRes').classList.remove('on');beep(300,.2,'triangle');setTimeout(()=>beep(200,.3,'triangle'),200);toast('TIME UP! 오늘 영업 끝!');
   setTimeout(()=>{if(S)dayEnd()},1400);
 }
-function next(){if(S.endless){if(S.lives<=0)endlessEnd();else{S.n++;nextGuest()}return}S.n++;if(S.n>=GUESTS||S.T<=0||S.ended)dayEnd();else nextGuest()}
+function next(){if(!S)return;if(S.endless){if(S.ended)return;if(S.T<=0)endlessEnd();else{S.n++;nextGuest()}return}S.n++;if(S.n>=GUESTS||S.T<=0||S.ended)dayEnd();else nextGuest()}
 function endlessEnd(){clearInterval(tmr);tmr=0;$('#ovRes').classList.remove('on');S.ended=true;
-  const cnt=S.scores.filter(x=>x>0).length,served=S.scores.length,rec=served>(SV.endBest||0);if(rec)SV.endBest=served;SV.endScore=Math.max(SV.endScore||0,S.score);
+  const served=S.scores.filter(x=>x>=40).length,rec=served>(SV.endBest||0);if(rec)SV.endBest=served;SV.endScore=Math.max(SV.endScore||0,S.score);
   const bonus=served*5;SV.coins+=bonus;{const t=AST();t.earn+=bonus;t.endBest=Math.max(t.endBest||0,served);t.peak=Math.max(t.peak||0,S.peakMax)}
-  $('#dayCard').innerHTML=`<h2 class="sk">ENDLESS · GAME OVER</h2><div class="grade" style="font-size:44px">${served}명</div>
-  <div class="score px"><div><span>대접한 손님</span><span>${served}명</span></div><div><span>최고 콤보</span><span>×${S.best}</span></div><div><span>최고 피크</span><span>${S.peakMax?PEAKN[S.peakMax]:'—'}</span></div>
-  <div><span>번 코인 · 피크 보너스 포함</span><span>+${S.earn}</span></div><div><span>버틴 손님 보너스 (1명당 5)</span><span>+${bonus}</span></div><div class="tot"><span>SCORE ${S.score}</span><span>${rec?'NEW RECORD!':'BEST '+(SV.endBest||0)+'명'}</span></div></div>
-  <p style="margin:0;font-size:13px;color:var(--mut)">콤보 5부터 피크타임! 10은 SUPER, 15는 MEGA PEAK이에요.</p>
+  $('#dayCard').innerHTML=`<h2 class="sk">TIME ATTACK · ${ENDT}초</h2><div class="grade" style="font-size:44px">${served}명</div>
+  <div class="score px"><div><span>쳐낸 주문 (Good 이상)</span><span>${served}명</span></div><div><span>최고 콤보</span><span>×${S.best}</span></div><div><span>최고 피크</span><span>${S.peakMax?PEAKN[S.peakMax]:'—'}</span></div>
+  <div><span>번 코인 · 피크 보너스 포함</span><span>+${S.earn}</span></div><div><span>쳐낸 주문 보너스 (1명당 5)</span><span>+${bonus}</span></div><div class="tot"><span>SCORE ${S.score}</span><span>${rec?'NEW RECORD!':'BEST '+(SV.endBest||0)+'명'}</span></div></div>
+  <p style="margin:0;font-size:13px;color:var(--mut)">콤보 5부터 피크타임! Perfect는 +3초, Oops는 -5초예요.</p>
   <div class="row"><button class="btn px" id="dHome">메인</button><button class="btn go px sh sk grow" id="dNext">한 번 더 ▶</button></div>`;
   save();S=null;stats();$('#ovDay').classList.add('on');fanfare();
   $('#dNext').onclick=()=>{$('#ovDay').classList.remove('on');startDay({},true)};$('#dHome').onclick=()=>{$('#ovDay').classList.remove('on');title()}}
@@ -1987,8 +1987,8 @@ const ACH=[
  ['a3','fr','♥ MAX','손님 1명과 호감도 MAX 달성하기',()=>maxLv()>=3?1:0,1,150,'heart'],
  ['cl1','play','깔끔한 사장님','가게 청소 1번 하기',()=>AST().cleans||0,1,20,'star'],
  ['cl100','play','반짝반짝 가게','청소 한 번에 코인 400 모으기',()=>AST().cleanBest||0,400,80,'trophy'],
- ['en10','play','끝나지 않는 영업','엔드리스 모드에서 손님 10명 대접하기',()=>AST().endBest||0,10,100,'trophy'],
- ['en30','play','전설의 빙수 가게','엔드리스 모드에서 손님 30명 대접하기',()=>AST().endBest||0,30,300,'trophy'],
+ ['en10','play','끝나지 않는 영업','엔드리스 모드에서 주문 10개 쳐내기',()=>AST().endBest||0,10,100,'trophy'],
+ ['en30','play','전설의 빙수 가게','엔드리스 모드에서 주문 20개 쳐내기',()=>AST().endBest||0,20,300,'trophy'],
  ['pk1','play','피크타임!','엔드리스 모드에서 피크타임 들어가기',()=>AST().peak||0,1,60,'star'],
  ['pk3','play','MEGA PEAK','엔드리스 모드에서 MEGA PEAK 들어가기',()=>(AST().peak||0)>=3?1:0,1,200,'star'],
  ['mp3','fr','추억 앨범','♥ MAX 기념 폴라로이드 3장 모으기',()=>Object.keys(SV.mp||{}).length,3,200,'photo'],
@@ -2064,7 +2064,7 @@ function clEnd(){if(!CLS||CLS.end)return;CLS.end=true;clearInterval(CLS.tm);clea
    <div class="rows"><div><span>시럽 얼룩 ${C.syr} · 연유 방울 ${C.mlk}</span><b>+${C.syr*24+C.mlk*12}</b></div><div><span>부스러기 ${C.crm} · 먼지 뭉치 ${C.dst}</span><b>+${C.crm*4+C.dst*16}</b></div><div><span>주운 동전</span><b>+${CLS.bonus}</b></div><div><span>${clean===60?'얼룩 하나 없이 깨끗!':clean?'거의 깨끗해요':'남은 얼룩 '+left+'개'}</span><b>+${clean}</b></div>${CLS.coins+clean>600?'<div><span>한 번에 받을 수 있는 코인은 600개까지예요</span><b></b></div>':''}</div>
    <div class="grb" style="justify-content:center;display:flex;gap:8px"><button class="w fr" id="clHome" style="height:42px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--pkm)">메인</button><button class="p fr" id="clAgain" ${clLeft()?'':'disabled'}>${clLeft()?`한 번 더 (${clLeft()}회 남음)`:'오늘은 끝!'}</button></div></div>`;
   $('#clStart').style.display='';$('#clHome').onclick=title;$('#clAgain').onclick=()=>{clReset();clUI();clStart()};clUI()}
-$('#bClean').onclick=()=>cleanView();$('#bEnd').onclick=()=>{beep(880,.06,'triangle');startDay({},true);setTimeout(()=>toast('엔드리스 모드! 하트 3개 · 손님마다 시간이 점점 줄어요'),500)};$('#clBack').onclick=()=>{if(CLS&&!CLS.end){clearInterval(CLS.tm);clearTimeout(CLS.sp);CLS.end=true}title()};
+$('#bClean').onclick=()=>cleanView();$('#bEnd').onclick=()=>{beep(880,.06,'triangle');startDay({},true);setTimeout(()=>toast(`타임어택! ${ENDT}초 안에 주문을 최대한 많이 쳐내요`),500)};$('#clBack').onclick=()=>{if(CLS&&!CLS.end){clearInterval(CLS.tm);clearTimeout(CLS.sp);CLS.end=true}title()};
 /* ---------- coupon codes ---------- */
 const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];const pool=Object.keys(CH).filter(has);
   if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;SV.coins+=100;return{msg:`${CH[id].name}의 폴라로이드를 받았어요! 새 사진 보너스 코인 +100`,photo:id}}},
