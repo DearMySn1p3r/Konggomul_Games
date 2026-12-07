@@ -1817,9 +1817,9 @@ function roll(){
   if(k==='jersey'||k==='concept'){fixSkin();const ok2=k,O=OUTFITS[ok2];k='outfit';
     if(!O.pick){const cand=Object.keys(O.img).filter(id=>CH[id]&&!hasOf(id,ok2)),own=cand.filter(id=>SV.owned[id]);
       if(own.length){const id=pick(own);SV.skin[id]=SV.skin[id]||{};SV.skin[id][ok2]=1;SV.coins+=100;return{k,id,o:ok2,name:`${CH[id].name} · ${ofName(ok2,id)}`,desc:'새 의상! · 코인 +100',shine:true}}
-      if(!cand.length){SV.coins+=1500;return{k:'coin',name:'코인 +1,500',desc:`${O.n} 전부 모음 · 코인으로 바꿨어요`,shine:true}}
-      SV.coins+=80;return{k:'coin',name:'코인 +80',desc:`${O.n} 중복 · 코인으로 바꿨어요`}}
-    {const left=Object.keys(O.img).filter(id=>CH[id]&&!hasOf(id,ok2)).length-(SV.cp.outfit||0);if(left<=0){SV.coins+=1500;return{k:'coin',name:'코인 +1,500',desc:'져지 메이드 전부 모음 · 코인으로 바꿨어요',shine:true}}}
+      if(!cand.length){SV.coins+=500;return{k:'coin',name:'코인 +500',desc:`${O.n} 전부 모음 · 코인으로 바꿨어요`,shine:true}}
+      SV.coins+=500;return{k:'coin',name:'코인 +500',desc:`${O.n} 중복 · 코인으로 바꿨어요`,shine:true}}
+    {const left=Object.keys(O.img).filter(id=>CH[id]&&!hasOf(id,ok2)).length-(SV.cp.outfit||0);if(left<=0){SV.coins+=500;return{k:'coin',name:'코인 +500',desc:'져지 메이드 전부 모음 · 코인으로 바꿨어요',shine:true}}}
     SV.cp.outfit=(SV.cp.outfit||0)+1;return{k,name:CPN.outfit.n,desc:'가방에서 손님을 골라 쓰기',shine:true}}
   if(k==='photo'){fixDeco();const left=Object.keys(CH).filter(id=>POL[id]&&!SV.photo[id]).length-(SV.cp.photo||0);if(left<=0){SV.coins+=1500;return{k:'coin',name:'코인 +1,500',desc:'폴라로이드 전부 모음 · 코인으로 바꿨어요',shine:true}}
     SV.cp[k]=(SV.cp[k]||0)+1;return{k,name:CPN[k].n,desc:'가방에서 원하는 손님에게 쓰기',shine:true}}
@@ -1939,8 +1939,8 @@ const ACH=[
  ['s200','play','빙수 명인','빙수 200그릇 대접하기',()=>nServe(),200,200,'coin2'],
  ['p1','play','첫 Perfect!','Perfect 평가 받기',()=>AST().perfect,1,30,'star'],
  ['p30','play','완벽주의 사장님','Perfect 30번 받기',()=>AST().perfect,30,120,'star'],
- ['c5','play','콤보 시작','한 번에 콤보 ×5 이어 가기',()=>AST().combo,5,50,'ribbon'],
- ['c10','play','콤보 마스터','한 번에 콤보 ×10 이어 가기',()=>AST().combo,10,120,'ribbon'],
+ ['c5','play','콤보 시작','한 번에 콤보 ×3 이어 가기',()=>AST().combo,3,50,'ribbon'],
+ ['c10','play','콤보 마스터','하루 손님 5명 모두 콤보 ×5',()=>AST().combo,5,120,'ribbon'],
  ['rS','play','오늘은 S랭크','하루 영업을 S랭크로 마치기',()=>AST().rankS,1,100,'trophy'],
  ['d7','play','일주일 영업','DAY 7까지 영업하기',()=>nDays(),7,80,'hour'],
  ['d30','play','한 달 영업','DAY 30까지 영업하기',()=>nDays(),30,250,'trophy'],
