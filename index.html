@@ -1945,7 +1945,7 @@ function clEnd(){if(!CLS||CLS.end)return;CLS.end=true;clearInterval(CLS.tm);clea
   $('#clStart').style.display='';$('#clHome').onclick=title;$('#clAgain').onclick=()=>{clReset();clUI();clStart()};clUI()}
 $('#bClean').onclick=()=>cleanView();$('#clBack').onclick=()=>{if(CLS&&!CLS.end){clearInterval(CLS.tm);clearTimeout(CLS.sp);CLS.end=true}title()};
 /* ---------- coupon codes ---------- */
-const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];let pool=Object.keys(CH).filter(id=>SV.owned[id]&&has(id));if(!pool.length)pool=Object.keys(CH).filter(has);
+const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];const pool=Object.keys(CH).filter(has);
   if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;return{msg:`${CH[id].name}의 폴라로이드를 받았어요!`,photo:id}}},
  NEWLOOK:{n:'랜덤 의상 1벌',fn:()=>randFit(Object.keys(OUTFITS).filter(k=>!OUTFITS[k].pick))},
  MAIDTIME:{n:'랜덤 져지 메이드 1벌',fn:()=>randFit(['jersey'])},
