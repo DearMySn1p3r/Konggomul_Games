@@ -120,6 +120,7 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 <button class="mi main" id="bStart"><span class="h" aria-hidden="true">❤︎</span><span>영업 시작</span><span class="m" id="mDay">DAY 01</span></button>
 <button class="mi" id="bBook"><span class="h" aria-hidden="true">❤︎</span><span>손님 도감</span><span class="m" id="mBook">0 / 16</span></button>
 <button class="mi" id="bGacha"><span class="h" aria-hidden="true">❤︎</span><span>가챠</span><span class="m" id="freeTag">FREE</span></button>
+<button class="mi" id="bClean"><span class="h" aria-hidden="true">❤︎</span><span>가게 청소</span><span class="m" id="mClean"></span></button>
 <button class="mi" id="bBag"><span class="h" aria-hidden="true">❤︎</span><span>가방</span><span class="m" id="mBag"></span></button>
 <button class="mi" id="bDeco"><span class="h" aria-hidden="true">❤︎</span><span>가게 꾸미기</span><span class="m" id="mDeco"></span></button>
 <button class="mi" id="bAch"><span class="h" aria-hidden="true">❤︎</span><span>도전과제</span><span class="m" id="mAch"></span></button>
@@ -486,6 +487,62 @@ main{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:18px 28p
 <div class="r"><div class="seg" id="bagSeg"><button class="on" data-f="all">전체</button><button data-f="gift">선물</button><button data-f="item">아이템</button><button data-f="cp">쿠폰</button><button data-f="decor">소품</button></div><button class="bk" id="bagBack">◀ 메인</button></div></div>
 <div class="bgrid3" id="bagGrid"></div>
 </section>
+<section id="clean" class="view">
+<div class="vh"><div><p class="wl">❤︎ clean up</p><h2>Clean-up<i>.</i></h2><p class="sub">얼룩을 꾹 누른 채 문질러서 닦아요. 깨끗할수록 코인이 쌓여요.</p></div>
+<div class="r"><span class="clleft" id="clLeft"></span><button class="bk" id="clBack">◀ 메인</button></div></div>
+<div class="clwrap"><div class="clhud"><span class="clt"><i id="clBar"></i></span><b id="clTime">30</b><span class="clsc"><span id="clCi"></span><b id="clCoin">0</b></span></div>
+<div class="clboard" id="clBoard"><div class="clfloor"></div><div id="clSpots"></div><span class="clsponge" id="clSponge"></span>
+<div class="clstart" id="clStart"><div class="clcard"><p class="clk">가게 청소 · 30초</p><h3>얼룩을 닦아 주세요!</h3>
+<ul><li><span class="dd syr"></span>시럽 얼룩 · 많이 문질러야 해요</li><li><span class="dd mlk"></span>연유 방울 · 조금 문지르면 끝</li><li><span class="dd crm"></span>과자 부스러기 · 쓱 한 번</li><li><span class="dd dst"></span>먼지 뭉치 · 굴러다녀요</li><li><span class="dd cn"></span>떨어진 동전 · 누르면 바로 코인!</li></ul>
+<button class="p fr" id="clGo">청소 시작 ▶</button><p class="cln" id="clNote"></p></div></div></div></div>
+</section>
+<style>
+#clean.on{display:block}
+.clleft{font-size:12px;color:var(--strong);background:#fff;border-radius:999px;padding:8px 14px;box-shadow:0 0 0 1.5px var(--pkm)}
+.clwrap{max-width:1000px;margin:0 auto}
+.clhud{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.clt{flex:1;height:12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--line);overflow:hidden}
+.clt i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#BFE6D4,#9FD8C0);transition:width .2s linear}
+.clhud>b{font-family:'DM Sans',sans-serif;font-size:22px;min-width:34px;text-align:right}
+.clsc{display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 0 0 1.5px var(--line);font-family:'DM Sans',sans-serif;font-size:16px;color:#B8862F}
+.clboard{position:relative;height:540px;border-radius:28px;overflow:hidden;touch-action:none;user-select:none;cursor:none;box-shadow:0 0 0 1.5px #fff,0 0 0 3px var(--line),0 30px 60px -40px #8A623466}
+.clfloor{position:absolute;inset:0;background-color:#FBF3E8;background-image:linear-gradient(45deg,#F4E6D3 25%,transparent 25%,transparent 75%,#F4E6D3 75%),linear-gradient(45deg,#F4E6D3 25%,transparent 25%,transparent 75%,#F4E6D3 75%);background-size:80px 80px;background-position:0 0,40px 40px}
+.clfloor::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#FFFFFFAA,transparent 70%)}
+.sp{position:absolute;transform:translate(-50%,-50%);transition:opacity .15s;pointer-events:none}
+.sp.syr{width:96px;height:78px;border-radius:58% 42% 55% 45%/52% 60% 40% 48%;background:radial-gradient(circle at 35% 35%,#FFD0DC,#F9A8C0 60%,#F193AF);box-shadow:inset 0 -4px 0 #E98AA622}
+.sp.syr::after{content:'';position:absolute;left:22%;top:20%;width:18px;height:10px;border-radius:50%;background:#FFFFFFAA}
+.sp.mlk{width:62px;height:52px;border-radius:50% 50% 46% 54%/56% 50% 50% 44%;background:radial-gradient(circle at 40% 35%,#FFFFFF,#FFF4E0 60%,#F6E4C6);box-shadow:0 0 0 2px #F1DDBB}
+.sp.mlk::before{content:'';position:absolute;right:-16px;top:-6px;width:18px;height:16px;border-radius:50%;background:#FFF4E0;box-shadow:0 0 0 2px #F1DDBB}
+.sp.crm{width:44px;height:36px}
+.sp.crm i{position:absolute;width:9px;height:9px;border-radius:3px;background:#E6B88E;box-shadow:inset 0 -2px 0 #D2A06F}
+.sp.dst{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#EFEAF2,#D8D2DE 65%,#C9C2D0);box-shadow:0 0 0 3px #E3DDE8;animation:dwob 1.2s ease-in-out infinite}
+.sp.dst::before,.sp.dst::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#DDD7E3;top:-4px;left:6px}.sp.dst::after{left:auto;right:4px;top:auto;bottom:-3px}
+.sp.cn{width:40px;height:40px;pointer-events:auto;cursor:none;animation:cbob 1s ease-in-out infinite}
+@keyframes dwob{0%,100%{border-radius:50%}50%{border-radius:46% 54% 52% 48%}}
+@keyframes cbob{0%,100%{margin-top:0}50%{margin-top:-6px}}
+.sp.pop{animation:spop .35s ease-out forwards}
+@keyframes spop{to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+.bub{position:absolute;pointer-events:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#DDF2FF 60%,#BFE3F8);box-shadow:inset 0 0 0 1.5px #fff;animation:bubup .8s ease-out forwards}
+@keyframes bubup{to{transform:translateY(-40px) scale(.4);opacity:0}}
+.plus{position:absolute;pointer-events:none;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;color:#B8862F;text-shadow:0 2px 0 #fff;animation:plup .8s ease-out forwards}
+@keyframes plup{to{transform:translateY(-34px);opacity:0}}
+.clsponge{position:absolute;width:54px;height:40px;border-radius:14px;background:linear-gradient(180deg,#FFE9A8 0 55%,#9FD8C0 55%);box-shadow:inset 0 -3px 0 #7FC3A8,0 6px 12px -6px #2A252055;transform:translate(-50%,-50%) rotate(-12deg);pointer-events:none;display:none;z-index:5}
+.clsponge::after{content:'';position:absolute;left:10px;top:6px;width:6px;height:6px;border-radius:50%;background:#F4D27A;box-shadow:14px 4px 0 #F4D27A,26px -1px 0 #F4D27A}
+.clboard.rub .clsponge{transform:translate(-50%,-50%) rotate(8deg) scale(.95)}
+.clstart{position:absolute;inset:0;display:grid;place-items:center;background:#FBF3E8CC;backdrop-filter:blur(3px);z-index:6;cursor:default}
+.clcard{background:#fff;border-radius:28px;padding:26px 30px;text-align:center;box-shadow:0 24px 48px -30px #8A623466;min-width:340px}
+.clcard .clk{margin:0;font-size:12px;color:var(--pk);font-weight:700}
+.clcard h3{margin:6px 0 14px;font-size:22px}
+.clcard ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;text-align:left;font-size:12.5px;color:var(--ink)}
+.clcard li{display:flex;align-items:center;gap:10px}
+.dd{width:22px;height:18px;border-radius:50%;flex:none}.dd.syr{background:#F9A8C0}.dd.mlk{background:#FFF4E0;box-shadow:0 0 0 2px #F1DDBB}.dd.crm{background:#E6B88E;border-radius:4px;width:12px;height:12px;margin:0 5px}.dd.dst{background:#D8D2DE}.dd.cn{background:#F8D27E;border-radius:50%;width:18px;margin:0 2px}
+.clcard .p{height:46px;padding:0 28px;border-radius:999px;background:linear-gradient(180deg,#FFB3C6,#FF8FAE);color:#fff;font-size:15px;box-shadow:inset 0 -4px 0 #E87A99}
+.clcard .p:disabled{opacity:.45}
+.cln{margin:10px 0 0;font-size:11.5px;color:var(--mut)}
+.clres .big{display:flex;align-items:center;justify-content:center;gap:6px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:34px;color:#B8862F;margin:4px 0 6px}
+.clres .rows{display:grid;gap:4px;font-size:12.5px;margin:0 0 16px;text-align:left}
+.clres .rows div{display:flex;justify-content:space-between;background:#FFF9F2;border-radius:10px;padding:6px 12px}
+</style>
 <section id="ach" class="view">
 <div class="vh"><div><p class="wl">❤︎ achievements</p><h2>Challenge<i>.</i></h2><p class="sub">도전과제를 달성하고 코인을 받아요. <span id="achSum"></span></p></div>
 <div class="r"><div class="seg" id="achSeg"><button class="on" data-f="all">전체</button><button data-f="play">영업</button><button data-f="col">수집</button><button data-f="fr">손님</button><button data-f="done">완료</button></div><button class="bk gold" id="achAll">모두 받기</button><button class="bk" id="achBack">◀ 메인</button></div></div>
@@ -1373,7 +1430,7 @@ const ovOpen=id=>$('#'+id).classList.contains('on');
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 
 /* ---------- title ---------- */
-function title(){endRun();show('title');stats();fixDeco();fixBgm();applySkins();grantMax();achBadge();{const nb=Object.values(SV.items||{}).reduce((a,b)=>a+b,0)+Object.values(SV.gi||{}).reduce((a,b)=>a+b,0)+Object.values(SV.cp||{}).reduce((a,b)=>a+b,0);const e1=$('#mBag');if(e1)e1.textContent=nb?nb+'개':'';const e2=$('#mDeco');if(e2)e2.textContent=`${Object.keys(SV.decor||{}).length} / ${Object.keys(DECOR).length}`}
+function title(){endRun();show('title');stats();fixDeco();fixBgm();applySkins();grantMax();achBadge();{const ec=$('#mClean');if(ec)ec.textContent=`${clLeft()} / ${CL_MAX}`}{const nb=Object.values(SV.items||{}).reduce((a,b)=>a+b,0)+Object.values(SV.gi||{}).reduce((a,b)=>a+b,0)+Object.values(SV.cp||{}).reduce((a,b)=>a+b,0);const e1=$('#mBag');if(e1)e1.textContent=nb?nb+'개':'';const e2=$('#mDeco');if(e2)e2.textContent=`${Object.keys(SV.decor||{}).length} / ${Object.keys(DECOR).length}`}
   $('#freeTag').textContent=SV.free?'FREE':'';$('#mDay').textContent='DAY '+pad(SV.day);$('#mBook').textContent=`${owned().length} / ${Object.keys(CH).length}`;$('#mCoin').textContent='코인 '+SV.coins.toLocaleString();$('#bStart').focus({preventScroll:true})}
 $('#bStart').onclick=()=>{beep(880,.08);if(!SV.howSeen){SV.howSeen=true;save();$('#ovHow').classList.add('on');$('#howOk').onclick=()=>{$('#ovHow').classList.remove('on');preDay()};return}preDay()};
 $('#bBook').onclick=()=>book();$('#bGacha').onclick=()=>gacha();
@@ -1576,6 +1633,7 @@ function esc(){
   const v=cur();
   if(v==='play'&&S&&!ovOpen('ovDay')){pause(!paused);return}
   if(v==='detail'){book();return}
+  if(v==='clean'){$('#clBack').click();return}
   if(v==='book'||v==='gacha'||v==='bag'||v==='decor'||v==='ach'||ovOpen('ovDay')){closeAll();title();return}
   if(v==='play'&&!S){title()}
 }
@@ -1810,6 +1868,8 @@ const ACH=[
  ['a1','fr','단골이 생겼어요','손님 1명과 단골 손님 되기',()=>maxLv()>=1?1:0,1,40,'heart'],
  ['a2','fr','친한 사이','손님 1명과 친한 사이 되기',()=>maxLv()>=2?1:0,1,80,'heart'],
  ['a3','fr','♥ MAX','손님 1명과 호감도 MAX 달성하기',()=>maxLv()>=3?1:0,1,150,'heart'],
+ ['cl1','play','깔끔한 사장님','가게 청소 1번 하기',()=>AST().cleans||0,1,20,'star'],
+ ['cl100','play','반짝반짝 가게','청소 한 번에 코인 400 모으기',()=>AST().cleanBest||0,400,80,'trophy'],
  ['mp3','fr','추억 앨범','♥ MAX 기념 폴라로이드 3장 모으기',()=>Object.keys(SV.mp||{}).length,3,200,'photo'],
  ['gf10','fr','마음을 담아','손님에게 선물 10번 주기',()=>AST().gifts,10,50,'macaron'],
  ['pk30','fr','콕콕콕','도감에서 손님 30번 콕 누르기',()=>AST().pokes,30,20,'tea'],
@@ -1839,6 +1899,51 @@ function claim(arr){const ok=arr.filter(a=>{const s=aState(a);return s.done&&!s.
 $('#achAll').onclick=()=>claim(ACH);
 $('#achBack').onclick=title;$('#bAch').onclick=()=>achView();
 achReady=true;achCheck();
+
+/* ---------- 가게 청소 미니게임 ---------- */
+const CL_MAX=3,CL_T=30,CLK={syr:{hp:420,pt:24,n:'시럽 얼룩'},mlk:{hp:180,pt:12,n:'연유 방울'},crm:{hp:60,pt:4,n:'과자 부스러기'},dst:{hp:220,pt:16,n:'먼지 뭉치'}};
+let CLS=null;
+const clLeft=()=>{SV.cl=SV.cl||{};return SV.cl.day===SV.day?Math.max(0,CL_MAX-(SV.cl.n||0)):CL_MAX};
+function cleanView(){endRun();show('clean');stats();$('#clCi').innerHTML=coinI(18);clReset();clUI()}
+function clUI(){const l=clLeft();$('#clLeft').textContent=`오늘 남은 청소 ${l} / ${CL_MAX}`;const g=$('#clGo'),n=$('#clNote');if(!g)return;g.disabled=!l;n.textContent=l?'다음 영업 날이 되면 청소 횟수가 다시 채워져요':'오늘 청소는 끝! 영업을 하고 오면 다시 할 수 있어요'}
+function clReset(){clearInterval(CLS&&CLS.tm);clearTimeout(CLS&&CLS.sp);CLS=null;$('#clSpots').innerHTML='';$('#clBar').style.width='100%';$('#clTime').textContent=CL_T;$('#clCoin').textContent='0';$('#clStart').style.display='';
+  $('#clStart').innerHTML=$('#clStart').dataset.init||($('#clStart').dataset.init=$('#clStart').innerHTML);$('#clGo').onclick=clStart}
+function clStart(){if(!clLeft())return;SV.cl=SV.cl&&SV.cl.day===SV.day?SV.cl:{day:SV.day,n:0};SV.cl.n++;save();
+  CLS={t:CL_T,coin:0,bonus:0,cnt:{syr:0,mlk:0,crm:0,dst:0},coins:0,spots:[],id:0,end:false};$('#clStart').style.display='none';beep(880,.06,'triangle');
+  for(let i=0;i<4;i++)clSpawn();const t0=performance.now();
+  CLS.tm=setInterval(()=>{const left=CL_T-(performance.now()-t0)/1000;CLS.t=left;$('#clTime').textContent=Math.max(0,Math.ceil(left));$('#clBar').style.width=Math.max(0,left/CL_T*100)+'%';
+    CLS.spots.forEach(o=>{if(o.k==='dst'&&!o.gone){o.x+=o.vx;o.y+=o.vy;if(o.x<6||o.x>94)o.vx*=-1;if(o.y<10||o.y>90)o.vy*=-1;o.el.style.left=o.x+'%';o.el.style.top=o.y+'%'}});
+    if(left<=0)clEnd()},50);
+  const loop=()=>{if(!CLS||CLS.end)return;if(CLS.spots.filter(o=>!o.gone).length<9)clSpawn();CLS.sp=setTimeout(loop,650+R()*500)};CLS.sp=setTimeout(loop,700)}
+function clSpawn(){const r=R(),k=r<.06?'cn':r<.3?'syr':r<.55?'mlk':r<.8?'crm':'dst';const x=8+R()*84,y=12+R()*76;
+  const el=document.createElement('span');el.className='sp '+k;el.style.left=x+'%';el.style.top=y+'%';
+  if(k==='crm')el.innerHTML=[[4,6],[18,2],[28,14],[10,20],[24,24]].map(([a,b])=>`<i style="left:${a}px;top:${b}px"></i>`).join('');
+  if(k==='cn')el.innerHTML=coinI(40);
+  el.style.transform='translate(-50%,-50%) scale(.2)';requestAnimationFrame(()=>{el.style.transition='transform .25s cubic-bezier(.2,1.6,.4,1),opacity .15s';el.style.transform=''});
+  $('#clSpots').appendChild(el);const o={id:CLS.id++,k,x,y,el,hp:k==='cn'?1:CLK[k].hp,max:k==='cn'?1:CLK[k].hp,gone:false,vx:(R()-.5)*.18,vy:(R()-.5)*.14};CLS.spots.push(o);
+  if(k==='cn'){el.onpointerdown=e=>{e.stopPropagation();if(o.gone||!CLS||CLS.end)return;o.gone=true;const v=pick([12,20,20,32]);CLS.bonus+=v;CLS.coins+=v;clPlus(o,'+'+v);el.classList.add('pop');setTimeout(()=>el.remove(),350);beep(1320,.08,'triangle');clCoinUI()};
+    setTimeout(()=>{if(!o.gone){o.gone=true;el.classList.add('pop');setTimeout(()=>el.remove(),350)}},2600)}}
+function clPlus(o,t){const b=$('#clBoard'),p=document.createElement('span');p.className='plus';p.textContent=t;p.style.left=o.x+'%';p.style.top=o.y+'%';b.appendChild(p);setTimeout(()=>p.remove(),800)}
+function clCoinUI(){$('#clCoin').textContent=CLS.coins}
+(function(){const b=$('#clBoard'),sg=$('#clSponge');let down=false,lx=0,ly=0;
+  const pos=e=>{const r=b.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r]};
+  b.addEventListener('pointerdown',e=>{if(!CLS||CLS.end)return;down=true;b.classList.add('rub');const[x,y]=pos(e);lx=x;ly=y;try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  b.addEventListener('pointerup',()=>{down=false;b.classList.remove('rub')});b.addEventListener('pointercancel',()=>{down=false;b.classList.remove('rub')});
+  b.addEventListener('pointerleave',()=>{sg.style.display='none'});
+  b.addEventListener('pointermove',e=>{const[x,y,r]=pos(e);sg.style.display=CLS&&!CLS.end?'block':'none';sg.style.left=x+'px';sg.style.top=y+'px';
+    if(!down||!CLS||CLS.end)return;const d=Math.hypot(x-lx,y-ly);lx=x;ly=y;if(d<1)return;
+    CLS.spots.forEach(o=>{if(o.gone||o.k==='cn')return;const ox=o.x/100*r.width,oy=o.y/100*r.height,rad=o.k==='syr'?56:o.k==='crm'?36:44;
+      if(Math.hypot(x-ox,y-oy)<rad){o.hp-=d;o.el.style.opacity=Math.max(.15,o.hp/o.max);if(R()<.25){const q=document.createElement('span');q.className='bub';q.style.left=(x-8+(R()-.5)*30)+'px';q.style.top=(y-8)+'px';b.appendChild(q);setTimeout(()=>q.remove(),800)}
+        if(o.hp<=0){o.gone=true;CLS.cnt[o.k]++;const pt=CLK[o.k].pt;CLS.coins+=pt;clPlus(o,'+'+pt);o.el.classList.add('pop');setTimeout(()=>o.el.remove(),350);beep(990+R()*300,.05,'triangle');clCoinUI()}}})})})();
+function clEnd(){if(!CLS||CLS.end)return;CLS.end=true;clearInterval(CLS.tm);clearTimeout(CLS.sp);
+  const left=CLS.spots.filter(o=>!o.gone&&o.k!=='cn').length,clean=left===0?60:left<=2?32:0,total=Math.min(600,CLS.coins+clean);
+  SV.coins+=total;const t=AST();t.cleans=(t.cleans||0)+1;t.cleanBest=Math.max(t.cleanBest||0,total);save();stats();fanfare();
+  const C=CLS.cnt,rk=total>=440?'반짝반짝 S':total>=320?'깔끔 A':total>=200?'좋아요 B':'조금 더 C';
+  $('#clStart').innerHTML=`<div class="clcard clres"><p class="clk">청소 끝! · ${rk}</p><h3>가게가 반짝반짝해졌어요</h3><div class="big">${coinI(30)}+${total}</div>
+   <div class="rows"><div><span>시럽 얼룩 ${C.syr} · 연유 방울 ${C.mlk}</span><b>+${C.syr*24+C.mlk*12}</b></div><div><span>부스러기 ${C.crm} · 먼지 뭉치 ${C.dst}</span><b>+${C.crm*4+C.dst*16}</b></div><div><span>주운 동전</span><b>+${CLS.bonus}</b></div><div><span>${clean===60?'얼룩 하나 없이 깨끗!':clean?'거의 깨끗해요':'남은 얼룩 '+left+'개'}</span><b>+${clean}</b></div>${CLS.coins+clean>600?'<div><span>한 번에 받을 수 있는 코인은 600개까지예요</span><b></b></div>':''}</div>
+   <div class="grb" style="justify-content:center;display:flex;gap:8px"><button class="w fr" id="clHome" style="height:42px;padding:0 18px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px var(--pkm)">메인</button><button class="p fr" id="clAgain" ${clLeft()?'':'disabled'}>${clLeft()?`한 번 더 (${clLeft()}회 남음)`:'오늘은 끝!'}</button></div></div>`;
+  $('#clStart').style.display='';$('#clHome').onclick=title;$('#clAgain').onclick=()=>{clReset();clUI();clStart()};clUI()}
+$('#bClean').onclick=()=>cleanView();$('#clBack').onclick=()=>{if(CLS&&!CLS.end){clearInterval(CLS.tm);clearTimeout(CLS.sp);CLS.end=true}title()};
 /* ---------- coupon codes ---------- */
 const CODES={SAYCHEESE:{n:'랜덤 폴라로이드 1장',fn:()=>{fixDeco();const has=id=>POL[id]&&!SV.photo[id];let pool=Object.keys(CH).filter(id=>SV.owned[id]&&has(id));if(!pool.length)pool=Object.keys(CH).filter(has);
   if(!pool.length){SV.coins+=100;return{msg:'모든 사진을 이미 모았어요! 대신 코인 +100'}}const id=pick(pool);SV.photo[id]=1;SV.owned[id]=true;return{msg:`${CH[id].name}의 폴라로이드를 받았어요!`,photo:id}}},
